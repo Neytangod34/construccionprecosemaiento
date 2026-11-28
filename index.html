@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio Idiolectal DAT 261 — P01_F77_LP (UMSA · La Paz)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81'
+            },
+            accent: {
+              500: '#0d9488',
+              600: '#0f766e'
+            }
+          },
+          boxShadow: {
+            glass: '0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            float: '0 20px 45px -12px rgba(30, 41, 59, 0.24)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.07) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.05) 0px, transparent 55%);
+      min-height: 100vh;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4338ca 0%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(67, 56, 202, 0.45);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .math-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      border-left: 3px solid #4f46e5;
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.82rem;
+      color: #1e293b;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Notificación Toast no bloqueante -->
+  <div id="toastBanner" class="fixed top-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm shadow-2xl border border-slate-700 flex items-center gap-2.5">
+    <i data-lucide="info" class="w-4 h-4 text-teal-400 shrink-0"></i>
+    <span id="toastMessage">Mensaje</span>
+  </div>
+
+  <!-- Encabezado Superior & Barra de Control Longitudinal -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5">
+      <!-- Fila Superior: Título y Badges -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 mb-2.5">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-teal-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">DAT 261 · UMSA</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">Participante: P01_F77_LP</span>
+              <span class="text-xs text-slate-500 hidden sm:inline">Colectas T1 (M0) + T2 (M4) · La Paz, Bolivia</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
+              Observatorio Idiolectal DAT 261 — <span class="text-indigo-700">P01_F77_LP</span> (UMSA · La Paz)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Controles de Modo Longitudinal / Comparativa -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 self-start lg:self-auto">
+          <button type="button" onclick="setTemporalMode('t1')" id="mode-t1" class="temporal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 hover:bg-white">
+            Colecta T1 / M0 <span class="font-mono opacity-75">(696 tok)</span>
+          </button>
+          <button type="button" onclick="setTemporalMode('t2')" id="mode-t2" class="temporal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 hover:bg-white">
+            Colecta T2 / M4 <span class="font-mono opacity-75">(408 tok)</span>
+          </button>
+          <button type="button" onclick="setTemporalMode('consolidado')" id="mode-consolidado" class="temporal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-700 text-white shadow-sm">
+            Consolidado T1+T2 <span class="font-mono opacity-90">(1,104 tok)</span>
+          </button>
+          <button type="button" onclick="setTemporalMode('vectorial')" id="mode-vectorial" class="temporal-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-700 hover:bg-white">
+            TF-IDF vs BETO
+          </button>
+          <button type="button" onclick="toggleCompareDrawer()" id="btnCompareToggle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-teal-600/15 text-teal-800 hover:bg-teal-600/25 flex items-center gap-1">
+            <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+            <span>Lado a Lado</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner Dinámico de Estado Longitudinal Seleccionado -->
+      <div id="temporalStatusBar" class="mb-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50 via-white to-teal-50 border border-indigo-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs">
+        <div class="flex items-center gap-2 text-slate-700">
+          <span class="inline-block w-2 h-2 rounded-full bg-teal-500"></span>
+          <span id="temporalDescription" class="font-medium">
+            <strong>Corpus Consolidado T1 + T2 activo:</strong> 37 turnos totales (19 ENT / 18 HAB), <strong>1,104 tokens HAB</strong> (364 tipos, 292 lemas, 158 unidades oracionales).
+          </span>
+        </div>
+        <span id="temporalBadgeMetric" class="font-mono font-semibold text-indigo-700 shrink-0">TTR: 0.3297 · RTTR: 10.9551 · CTTR: 7.7464</span>
+      </div>
+
+      <!-- Barra de 7 Pestañas Numeradas -->
+      <nav aria-label="Secciones del Informe y Laboratorio" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" onclick="switchTab(1)" id="tab-1" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">01</span>
+          <span>Portada, Nota y Cap. I</span>
+        </button>
+        <button type="button" onclick="switchTab(2)" id="tab-2" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">02</span>
+          <span>Cap. II · Corpus y 37 Turnos</span>
+        </button>
+        <button type="button" onclick="switchTab(3)" id="tab-3" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">03</span>
+          <span>Cap. III · 6 Dimensiones</span>
+        </button>
+        <button type="button" onclick="switchTab(4)" id="tab-4" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">04</span>
+          <span>Cap. IV · N-gramas</span>
+        </button>
+        <button type="button" onclick="switchTab(5)" id="tab-5" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">05</span>
+          <span>Cap. V · Perfil Idiolectal</span>
+        </button>
+        <button type="button" onclick="switchTab(6)" id="tab-6" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-slate-700 hover:bg-slate-100">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/10">06</span>
+          <span>Cap. VI &amp; Anexos A–D</span>
+        </button>
+        <button type="button" onclick="switchTab(7)" id="tab-7" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200/70">
+          <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-teal-600 text-white">07</span>
+          <span>Lab Audio, Voz y Emociones</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Panel Comparativo Lado a Lado Desplegable (T1/M0 vs T2/M4 vs Consolidado) -->
+  <section id="compareDrawer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="glass-card p-4 sm:p-5 border-2 border-indigo-200/80">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="git-compare" class="w-4 h-4 text-indigo-700"></i>
+          <h2 class="text-sm font-bold text-slate-900">Comparador Longitudinal Directo: Colecta T1 / M0 vs. Colecta T2 / M4 vs. Consolidado (T1 + T2)</h2>
+        </div>
+        <button type="button" onclick="toggleCompareDrawer()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-indigo-50/75 border border-indigo-100">
+          <div class="font-bold text-indigo-950 mb-1">Colecta Base T1 / M0 (08/10/2026)</div>
+          <p class="text-slate-700 mb-2">27 turnos (14 ENT / 13 HAB) · <strong>696 tokens HAB (63.04%)</strong> · 268 tipos · 229 lemas · 109 oraciones (media 6.39 pal.).</p>
+          <ul class="space-y-1 text-slate-600 font-mono text-[11px]">
+            <li>• TTR: 0.3851 | RTTR: 10.1585 | CTTR: 7.1832</li>
+            <li>• Hápax: 167 | Funcionales: 33.76%</li>
+            <li>• Muletillas: 26 (3.74%) | Pronombre 'me': 18</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-teal-50/75 border border-teal-100">
+          <div class="font-bold text-teal-950 mb-1">Colecta Seguimiento T2 / M4 (+4 meses)</div>
+          <p class="text-slate-700 mb-2">10 turnos (5 ENT / 5 HAB) · <strong>408 tokens HAB (36.96%)</strong> · 177 tipos · 154 lemas · 49 oraciones (media 6.28 pal.).</p>
+          <ul class="space-y-1 text-slate-600 font-mono text-[11px]">
+            <li>• TTR: 0.4338 | RTTR: 8.7628 | CTTR: 6.1962</li>
+            <li>• Hápax: 99 | Funcionales: 35.54%</li>
+            <li>• Muletillas: 10 (2.45%) | Pronombre 'nos': 15 (3.68%)</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/75 border border-amber-100">
+          <div class="font-bold text-amber-950 mb-1">Total Consolidado (T1 + T2 = 1,104 tok)</div>
+          <p class="text-slate-700 mb-2">37 turnos (19 ENT / 18 HAB) · <strong>1,104 tokens HAB (100%)</strong> · 364 tipos · 292 lemas · 158 oraciones (media 6.36 pal.).</p>
+          <ul class="space-y-1 text-slate-600 font-mono text-[11px]">
+            <li>• TTR: 0.3297 | RTTR: 10.9551 | CTTR: 7.7464</li>
+            <li>• Similitud T1↔T2: TF-IDF 0.4917 | BETO 0.9140</li>
+            <li>• Cierres persistentes: 'eso es' (7) y 'eso sería' (7)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenedor Principal de Pestañas -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 01: PORTADA, NOTA DE CONSOLIDACIÓN Y CAP. I (INTRODUCCIÓN)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-1" class="tab-panel space-y-6">
+      <!-- Portada y Ficha Técnica -->
+      <div class="glass-card p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-indigo-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-teal-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-slate-200/80 pb-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              <span>Universidad Mayor de San Andrés (UMSA) · Facultad de Ciencias Puras y Naturales · Carrera de Informática</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Construcción del Perfil Idiolectal y Análisis Longitudinal mediante Procesamiento del Lenguaje Natural
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Informe Técnico Final de <strong>Procesamiento del Lenguaje Natural (DAT 261)</strong> sobre las colectas longitudinales <strong>T1 (M0)</strong> y <strong>T2 (M4)</strong> de la participante anonimizada <span class="font-mono font-semibold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">P01_F77_LP</span> (<strong>1,104 tokens HAB</strong>).
+            </p>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 lg:w-84 shrink-0 shadow-lg">
+            <div class="text-[11px] uppercase tracking-wider text-teal-300 font-bold mb-1">Ficha Institucional · DAT 261</div>
+            <div class="font-mono text-xs text-slate-300 break-all mb-3">Informe_Tecnico_Final_Perfil_Idiolectal_DAT261_Consolidado_2.docx</div>
+            <div class="space-y-1.5 text-xs text-slate-200">
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Estudiante:</span><span class="font-semibold text-right">Neytan Alan Quispe Quisbert</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Docente:</span><span class="font-semibold text-right">M. Sc. Rosa Flores Morales</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Colecta T1 (M0):</span><span class="font-mono text-right">08/10/2026 · 696 tok (63.04%)</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Colecta T2 (M4):</span><span class="font-mono text-right">+4 meses · 408 tok (36.96%)</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Audio Base:</span><span class="font-mono text-right">08-10-2026 14.21.m4a (4m 03s)</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Modelos PLN:</span><span class="font-mono text-right">spaCy · TF-IDF L2 · BETO 768d</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha Técnica Detallada en Cuadrícula -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Participante</div>
+            <div class="text-base font-extrabold text-slate-900 font-mono mt-0.5">P01_F77_LP</div>
+            <div class="text-xs text-slate-600 mt-0.5">77 años · Femenina</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Ocupación &amp; Ciudad</div>
+            <div class="text-base font-extrabold text-slate-900 mt-0.5">Hogar · La Paz</div>
+            <div class="text-xs text-slate-600 mt-0.5">Plaza y labores agrícolas</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Turnos Totales</div>
+            <div class="text-base font-extrabold text-indigo-700 font-mono mt-0.5">37 Turnos</div>
+            <div class="text-xs text-slate-600 mt-0.5">19 ENT · 18 HAB</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Tokens HAB</div>
+            <div class="text-base font-extrabold text-teal-700 font-mono mt-0.5">1,104 Tokens</div>
+            <div class="text-xs text-slate-600 mt-0.5">696 T1 · 408 T2</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Tipos &amp; Lemas</div>
+            <div class="text-base font-extrabold text-slate-900 font-mono mt-0.5">364 / 292</div>
+            <div class="text-xs text-slate-600 mt-0.5">158 unid. oracionales</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Similitud BETO</div>
+            <div class="text-base font-extrabold text-amber-700 font-mono mt-0.5">0.9140</div>
+            <div class="text-xs text-slate-600 mt-0.5">TF-IDF L2: 0.4917</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota Técnica y Metodológica de Consolidación -->
+      <div class="glass-card p-6 border-l-4 border-l-teal-600">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-teal-100 text-teal-800 shrink-0 mt-0.5">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Nota Técnica y Metodológica de Consolidación (T1 / M0 + T2 / M4)</h3>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-teal-100 text-teal-900">Corpus Íntegro Auditado</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Este informe técnico integra las dos colectas longitudinales reales de la participante <strong>P01_F77_LP</strong>: <strong>Toma Base T1 / M0</strong> (696 tokens HAB; 63.04%) y <strong>Colecta de Seguimiento T2 / M4</strong> (408 tokens HAB; 36.96%), totalizando <strong>1,104 tokens HAB</strong> auditados a lo largo de 37 turnos conversacionales (19 ENT y 18 HAB).
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Se ejecuta íntegramente el flujo de Procesamiento del Lenguaje Natural (limpieza, normalización UTF-8, tokenización, lematización y etiquetado POS con <span class="font-mono text-xs">es_core_news_md</span>), el análisis de las seis dimensiones lingüísticas, las tablas Top 20 de unigramas, bigramas y trigramas, la matriz normalizada Min-Max y los modelos vectoriales <strong>TF-IDF L2</strong> y <strong>BETO</strong> (<span class="font-mono text-xs">dccuchile/bert-base-spanish-wwm-cased</span>, 768d).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capítulo I: Introducción, Objetivos, Participante y Colectas -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card p-6 space-y-4">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Capítulo I · Introducción</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">1.1 Presentación del Trabajo</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Este informe técnico desarrolla la construcción del perfil idiolectal de una persona adulta mayor mediante técnicas de Procesamiento del Lenguaje Natural (PLN). El idiolecto comprende el conjunto de patrones recurrentes de léxico, morfología, sintaxis, semántica, pragmática y estilo oral que caracterizan la manera particular en que un hablante organiza su discurso a lo largo de sus intervenciones.
+          </p>
+
+          <h3 class="text-lg font-bold text-slate-900 pt-2">1.2 Objetivo General y 4 Objetivos Específicos</h3>
+          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-800">
+            <strong class="text-indigo-900">Objetivo General:</strong> Caracterizar el idiolecto de la participante <strong>P01_F77_LP</strong> a partir de sus seis dimensiones lingüísticas, la extracción de n-gramas, la integración matricial normalizada y la representación vectorial mediante TF-IDF y embeddings contextuales preentrenados, evaluando estabilidad y variación entre las dos colectas longitudinales (<strong>T1 / M0</strong> y <strong>T2 / M4</strong>).
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-mono text-xs font-bold text-indigo-700">1 · Preparación y Aislamiento HAB</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Preparar, limpiar y normalizar los corpus orales de T1 y T2 aislando exclusivamente las intervenciones de la hablante (<strong>HAB</strong>) respecto de las preguntas del entrevistador (<strong>ENT</strong>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-mono text-xs font-bold text-indigo-700">2 · Análisis Multidimensional PLN</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Aplicar tokenización, lematización y etiquetado gramatical (POS) para calcular indicadores cuantitativos y extraer evidencias textuales en las 6 dimensiones.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-mono text-xs font-bold text-indigo-700">3 · N-gramas, Matriz y Vectores</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Obtener los Top 20 unigramas, bigramas y trigramas, construir la matriz normalizada y medir similitud coseno con vectores TF-IDF (0.4917) y BETO (0.9140).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-mono text-xs font-bold text-indigo-700">4 · Control Temático y Rigor Ético</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Distinguir patrones idiolectales estables frente a variaciones inducidas por el tema de las preguntas, evitando inferencias clínicas o psicológicas.</p>
+            </div>
+          </div>
+
+          <!-- Tabla Resumen de Colectas Longitudinales -->
+          <div class="pt-2 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900 mb-2">1.4 Tabla Consolidada de Colectas Longitudinales</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Segmento / Colecta</th>
+                  <th class="py-2 px-3 font-mono">Turnos (ENT / HAB)</th>
+                  <th class="py-2 px-3 font-mono">Tokens HAB (N)</th>
+                  <th class="py-2 px-3 font-mono">% Total</th>
+                  <th class="py-2 pl-3">Rol Analítico</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-indigo-900">Colecta T1 / M0 (Línea Base)</td>
+                  <td class="py-2 px-3 font-mono">14 ENT / 13 HAB</td>
+                  <td class="py-2 px-3 font-mono font-bold">696</td>
+                  <td class="py-2 px-3 font-mono">63.04%</td>
+                  <td class="py-2 pl-3 text-xs text-slate-600">Línea base discursiva y temática inicial</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-semibold text-teal-900">Colecta T2 / M4 (Seguimiento)</td>
+                  <td class="py-2 px-3 font-mono">5 ENT / 5 HAB</td>
+                  <td class="py-2 px-3 font-mono font-bold">408</td>
+                  <td class="py-2 px-3 font-mono">36.96%</td>
+                  <td class="py-2 pl-3 text-xs text-slate-600">Contraste longitudinal y bloque espontáneo</td>
+                </tr>
+                <tr class="bg-slate-50 font-bold">
+                  <td class="py-2 pr-3 text-slate-900">TOTAL CONSOLIDADO (T1 + T2)</td>
+                  <td class="py-2 px-3 font-mono">19 ENT / 18 HAB</td>
+                  <td class="py-2 px-3 font-mono text-indigo-800">1,104</td>
+                  <td class="py-2 px-3 font-mono text-indigo-800">100.00%</td>
+                  <td class="py-2 pl-3 text-xs text-slate-700">Corpus longitudinal íntegro validado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Participante, Colectas y KPIs -->
+        <div class="space-y-6">
+          <div class="glass-card p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-teal-600"></i>
+              <span>1.3 Descripción del Participante</span>
+            </h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+              <li><strong>Código anonimizado:</strong> <span class="font-mono font-semibold">P01_F77_LP</span></li>
+              <li><strong>Perfil sociodemográfico:</strong> Mujer adulta mayor de 77 años, residente en La Paz, dedicada al hogar, venta en plaza y labores agrícolas comunitarias en su pueblo.</li>
+              <li><strong>Ética y confidencialidad:</strong> Consentimiento informado académico; sin nombres propios reales ni datos personales identificables.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card p-6 space-y-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+              <span>Enfoque Temático de Colectas</span>
+            </h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100">
+                <div class="font-bold text-indigo-900">Colecta T1 / M0 (08-10-2026 14.21.m4a · 4m 03s)</div>
+                <div class="text-slate-700 mt-0.5 leading-relaxed">Tunas, deshierbe, plaza, junta vecinal, multas, <em>mink'as</em>, venta en mercado Rodríguez desde los 10 años, barrio antiguo, fe católica, radio/TV/celulares/TikTok, tejido e inseguridad.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-100">
+                <div class="font-bold text-teal-900">Colecta T2 / M4 (+4 meses · Seguimiento)</div>
+                <div class="text-slate-700 mt-0.5 leading-relaxed">Cuidado de tunales, quema de <em>chumes</em>, pozitos para lluvia, contraste campo vs. domicilio en ciudad, respeto entre vecinos/jóvenes (<em>tía, tío, hermano/a</em>) y fiestas de antes (cumpleaños, Año Nuevo, Carnaval, Navidad).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white space-y-2">
+            <div class="text-xs uppercase tracking-wider text-teal-300 font-bold">KPIs Consolidados (T1 + T2)</div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="text-lg font-extrabold font-mono text-white">1,104</div>
+                <div class="text-[11px] text-slate-300">Tokens HAB totales</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="text-lg font-extrabold font-mono text-teal-300">0.3297</div>
+                <div class="text-[11px] text-slate-300">TTR (RTTR 10.9551)</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="text-lg font-extrabold font-mono text-indigo-300">0.4917</div>
+                <div class="text-[11px] text-slate-300">Similitud TF-IDF L2</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="text-lg font-extrabold font-mono text-amber-300">0.9140</div>
+                <div class="text-[11px] text-slate-300">Similitud BETO 768d</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 02: CAP. II (PREPARACIÓN DEL CORPUS + EXPLORADOR DE 37 TURNOS) -->
+    <!-- ===================================================================== -->
+    <section id="panel-2" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-6 space-y-5">
+        <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Capítulo II · Preparación del Corpus Consolidado</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">2.1–2.5 Audios Paceños, Transcripción, Normalización y 6 Etapas PLN</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">2.1 Características de los Audios</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Ambas grabaciones registran habla espontánea en <strong>español boliviano de La Paz</strong> en un entorno interior tranquilo, con alternancia clara entre entrevistador (<strong>ENT</strong>) y participante (<strong>HAB</strong>), pausas breves de planificación, alargamientos vocálicos/nasales y muletillas propias de la oralidad natural.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">2.2 Procedimiento de Transcripción (37 Turnos)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Transcripción íntegra diferenciando <strong>ENT</strong> (19 turnos) y <strong>HAB</strong> (18 turnos: 13 en T1 y 5 en T2) en dos versiones paralelas UTF-8: <em>original</em> y <em>normalizada</em>. Todos los cálculos cuantitativos se restringen exclusivamente a los <strong>18 turnos HAB</strong> (1,104 tokens).
+            </p>
+          </div>
+        </div>
+
+        <!-- Reglas de Normalización -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100 space-y-2.5">
+          <h3 class="font-bold text-indigo-950 text-sm sm:text-base">2.3 Normas de Normalización Aplicadas (Uniformes en T1 y T2)</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="p-3 rounded-xl bg-white/80 border border-indigo-100"><strong class="text-indigo-800 block mb-0.5">1. Tipografía y Cifras:</strong> Conversión integral a minúsculas y expansión de cifras a forma léxica (<span class="font-mono text-xs">150 → ciento cincuenta</span>, <span class="font-mono text-xs">100 → cien</span>, <span class="font-mono text-xs">10 → diez</span>).</li>
+            <li class="p-3 rounded-xl bg-white/80 border border-indigo-100"><strong class="text-indigo-800 block mb-0.5">2. Oralidad y Léxico Cultural:</strong> Conservación de tildes, la letra <em>ñ</em>, muletillas (<span class="font-mono text-xs">ah, hm, mm, eh, uff, mjm, mj-m</span>) y voces locales como <em>mink'as</em> y <em>chumes</em>.</li>
+            <li class="p-3 rounded-xl bg-white/80 border border-indigo-100"><strong class="text-indigo-800 block mb-0.5">3. Depuración Editorial:</strong> Corrección controlada de erratas (<span class="font-mono text-xs">distruyen → destruyen</span>) y eliminación de puntuación editorial para no atribuir signos tipográficos al habla.</li>
+          </ul>
+        </div>
+
+        <!-- 6 Etapas de Preprocesamiento -->
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-3">2.4–2.5 Seis Etapas Secuenciales y Herramientas (Python 3 · Colab · spaCy · BETO)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-indigo-700">ETAPA 1 · Limpieza Editorial</div>
+              <p class="text-xs text-slate-700 mt-1">Depuración de signos tipográficos y aislamiento exclusivo de intervenciones <strong>HAB</strong> frente a <strong>ENT</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-indigo-700">ETAPA 2 · Segmentación Clausular</div>
+              <p class="text-xs text-slate-700 mt-1"><strong>18 turnos HAB</strong> y <strong>158 unidades oracionales/clausulares</strong> (109 en T1 y 49 en T2).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-indigo-700">ETAPA 3 · Tokenización Regex</div>
+              <p class="text-xs text-slate-700 mt-1">Expresión regular que preserva apóstrofos y guiones internos: <strong>1,104 tokens</strong> (364 tipos únicos).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-teal-700">ETAPA 4 · Lematización Morfológica</div>
+              <p class="text-xs text-slate-700 mt-1">Reducción de 364 formas superficiales a <strong>292 lemas canónicos</strong> (229 en T1 y 154 en T2).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-teal-700">ETAPA 5 · Etiquetado POS (spaCy)</div>
+              <p class="text-xs text-slate-700 mt-1">Análisis morfosintáctico con <span class="font-mono">es_core_news_md</span> conservando palabras funcionales (34.42%).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-xs font-mono font-bold text-teal-700">ETAPA 6 · N-gramas, TF-IDF &amp; BETO</div>
+              <p class="text-xs text-slate-700 mt-1">Extracción de unigramas/bigramas/trigramas y embeddings <span class="font-mono">dccuchile/bert-base-spanish-wwm-cased</span> (768d).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explorador Interactivo de los 37 Turnos Reales (T1 + T2) -->
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="message-square-text" class="w-5 h-5 text-indigo-700"></i>
+              <span>Explorador Interactivo de los 37 Turnos Reales (T1/M0: 27 · T2/M4: 10)</span>
+            </h3>
+            <p class="text-xs text-slate-600 mt-0.5">Filtra por colecta o hablante, busca palabras exactas (<span class="font-mono">mink'as</span>, <span class="font-mono">chumes</span>, <span class="font-mono">eso sería</span>, <span class="font-mono">destruyen</span>), alterna vista normalizada o escucha cada turno.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setTurnFilter('ALL')" id="tfilter-ALL" class="tfilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-700 text-white cursor-pointer">Todos (37)</button>
+            <button type="button" onclick="setTurnFilter('T1')" id="tfilter-T1" class="tfilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Colecta T1 (27)</button>
+            <button type="button" onclick="setTurnFilter('T2')" id="tfilter-T2" class="tfilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Colecta T2 (10)</button>
+            <button type="button" onclick="setTurnFilter('HAB')" id="tfilter-HAB" class="tfilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Solo HAB (18)</button>
+            <button type="button" onclick="setTurnFilter('ENT')" id="tfilter-ENT" class="tfilter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Solo ENT (19)</button>
+          </div>
+        </div>
+
+        <!-- Barra Sincronizada de Audio Real para los Turnos de Colecta T1 (08-10-2026 14.21.m4a) -->
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-white to-teal-50/90 border border-indigo-200/80 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-indigo-700 text-white shrink-0">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">Audio Real Sincronizado por Turno · Colecta T1 (<span class="font-mono text-indigo-700">08-10-2026 14.21.m4a</span> · 09:32)</div>
+                <div id="turnAudioStatus" class="text-[11px] text-slate-600">
+                  Modo actual: <strong>Voz sintética (respaldo)</strong>. Carga tu archivo <span class="font-mono">.m4a/.mp3/.wav</span> para escuchar la voz real exacta de cada turno.
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Cargar Audio Real T1</span>
+                <input type="file" accept="audio/*,.m4a" onchange="handleTurnRealAudioUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="stopTurnPlayback()" class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                <i data-lucide="square" class="w-3 h-3"></i>
+                <span>Detener</span>
+              </button>
+            </div>
+          </div>
+          <audio id="turnRealAudioPlayer" controls class="w-full h-9 rounded-xl"></audio>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="turnSearchInput" type="text" oninput="renderTurnsExplorer()" placeholder="Buscar en turnos reales (ej. mink'as, chumes, tunas, rodríguez, tiktok, carnaval, tía)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button type="button" onclick="toggleNormView()" id="btnToggleNorm" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs font-bold hover:bg-indigo-100 transition cursor-pointer shrink-0">
+            Viendo: Original + Normalizada
+          </button>
+        </div>
+
+        <div id="turnsListContainer" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 03: CAP. III (LAS 6 DIMENSIONES DEL IDIOLECTO)               -->
+    <!-- ===================================================================== -->
+    <section id="panel-3" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span>Capítulo III · Análisis de las 6 Dimensiones del Idiolecto (1,104 Tokens HAB)</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Indicadores Cuantitativos, Gráficos e Interpretación (T1, T2 y Consolidado)</h2>
+          </div>
+
+          <!-- Selector de Dimensión -->
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" onclick="selectDimension('lexica')" id="dimbtn-lexica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white cursor-pointer">3.1 Léxica</button>
+            <button type="button" onclick="selectDimension('morfologica')" id="dimbtn-morfologica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">3.2 Morfológica</button>
+            <button type="button" onclick="selectDimension('sintactica')" id="dimbtn-sintactica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">3.3 Sintáctica</button>
+            <button type="button" onclick="selectDimension('semantica')" id="dimbtn-semantica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">3.4 Semántica</button>
+            <button type="button" onclick="selectDimension('pragmatica')" id="dimbtn-pragmatica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">3.5 Pragmática</button>
+            <button type="button" onclick="selectDimension('estilistica')" id="dimbtn-estilistica" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">3.6 Estilística</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="math-box">TTR = V / N &nbsp;|&nbsp; RTTR = V / √N &nbsp;|&nbsp; CTTR = V / √(2N)</div>
+          <div class="math-box">I_p(t) = [L, M, S, Se, P, E]</div>
+          <div class="math-box">x̂_i = (x_i − min(x)) / (max(x) − min(x))</div>
+        </div>
+      </div>
+
+      <!-- 3.1 Dimensión Léxica -->
+      <div id="dimpanel-lexica" class="dim-panel space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Tabla 3.1 · Indicadores de Riqueza Léxica (T1, T2 y Consolidado)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Indicador Léxico</th>
+                  <th class="py-2 px-3 font-mono">Colecta T1 (M0)</th>
+                  <th class="py-2 px-3 font-mono">Colecta T2 (M4)</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">Consolidado (T1+T2)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">Tokens (N)</td><td class="py-2 px-3">696</td><td class="py-2 px-3">408</td><td class="py-2 pl-3 font-bold text-indigo-800">1,104</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">Tipos únicos (V)</td><td class="py-2 px-3">268</td><td class="py-2 px-3">177</td><td class="py-2 pl-3 font-bold text-indigo-800">364</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">Lemas únicos (L)</td><td class="py-2 px-3">229</td><td class="py-2 px-3">154</td><td class="py-2 pl-3 font-bold text-indigo-800">292</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">TTR (V/N)</td><td class="py-2 px-3">0.3851</td><td class="py-2 px-3">0.4338</td><td class="py-2 pl-3 font-bold text-indigo-800">0.3297</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">RTTR (V/√N)</td><td class="py-2 px-3">10.1585</td><td class="py-2 px-3">8.7628</td><td class="py-2 pl-3 font-bold text-indigo-800">10.9551</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">CTTR (V/√2N)</td><td class="py-2 px-3">7.1832</td><td class="py-2 px-3">6.1962</td><td class="py-2 pl-3 font-bold text-indigo-800">7.7464</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">Hápax legómena (n = 1)</td><td class="py-2 px-3">167</td><td class="py-2 px-3">99</td><td class="py-2 pl-3 font-bold text-indigo-800">220</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium text-slate-800">Palabras funcionales (%)</td><td class="py-2 px-3">33.76%</td><td class="py-2 px-3">35.54%</td><td class="py-2 pl-3 font-bold text-indigo-800">34.42%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Comparación de Índices Léxicos (T1 vs. T2 vs. Total)</h3>
+              <p class="text-xs text-slate-500 mb-3">La proporción de palabras funcionales se mantiene estable (33.76% vs. 35.54%; 34.42% total).</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartLexica"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h4 class="font-bold text-slate-900 text-sm mb-1.5">Interpretación Léxica</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            La diferencia de TTR entre T1 (<strong>0.3851</strong>) y T2 (<strong>0.4338</strong>) responde a la menor extensión muestral de T2 (408 frente a 696 tokens), mientras que la proporción de palabras funcionales es muy estable (<strong>33.76%</strong> en T1 y <strong>35.54%</strong> en T2; <strong>34.42%</strong> consolidado). Al lematizar el corpus total, los 364 tipos superficiales se condensan en <strong>292 lemas canónicos</strong>, destacando <em>ser</em> y <em>haber</em>, el adverbio modal <em>así</em> (31; 2.81%) y el demostrativo neutro <em>eso</em> (32; 2.90%).
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.2 Dimensión Morfológica -->
+      <div id="dimpanel-morfologica" class="dim-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 space-y-4 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900">Tabla 3.2 · Categorías Gramaticales (POS) y Tiempos Verbales</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Indicador Morfológico</th>
+                  <th class="py-2 px-3 font-mono">T1 (n = 696)</th>
+                  <th class="py-2 px-3 font-mono">T2 (n = 408)</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">Consolidado (1,104)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium">Sustantivos</td><td class="py-2 px-3">112 (16.09%)</td><td class="py-2 px-3">62 (15.20%)</td><td class="py-2 pl-3 font-bold text-indigo-800">174 (15.76%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Verbos totales</td><td class="py-2 px-3">90 (12.93%)</td><td class="py-2 px-3">60 (14.71%)</td><td class="py-2 pl-3 font-bold text-indigo-800">150 (13.59%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Adjetivos</td><td class="py-2 px-3">22 (3.16%)</td><td class="py-2 px-3">14 (3.43%)</td><td class="py-2 pl-3 font-bold text-indigo-800">36 (3.26%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Adverbios</td><td class="py-2 px-3">143 (20.55%)</td><td class="py-2 px-3">82 (20.10%)</td><td class="py-2 pl-3 font-bold text-indigo-800">225 (20.38%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Pronombres</td><td class="py-2 px-3">106 (15.23%)</td><td class="py-2 px-3">66 (16.18%)</td><td class="py-2 pl-3 font-bold text-indigo-800">172 (15.58%)</td></tr>
+                <tr class="bg-slate-50/80"><td class="py-2 pr-3 font-sans font-medium">Presente indicativo (% verbos)</td><td class="py-2 px-3">53.85%</td><td class="py-2 px-3">55.00%</td><td class="py-2 pl-3 font-bold text-teal-800">54.31%</td></tr>
+                <tr class="bg-slate-50/80"><td class="py-2 pr-3 font-sans font-medium">Pasado / participios (% verbos)</td><td class="py-2 px-3">27.97%</td><td class="py-2 px-3">26.67%</td><td class="py-2 pl-3 font-bold text-teal-800">27.45%</td></tr>
+                <tr class="bg-slate-50/80"><td class="py-2 pr-3 font-sans font-medium">Inf., ger., subj./cond. (% verbos)</td><td class="py-2 px-3">18.18%</td><td class="py-2 px-3">18.33%</td><td class="py-2 pl-3 font-bold text-teal-800">18.24%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Perfil Morfológico Comparado (Figura 3 del Informe)</h3>
+              <p class="text-xs text-slate-500 mb-3">Estabilidad de clases POS entre T1 y T2 y descenso de muletillas (3.74% → 2.45%).</p>
+            </div>
+            <div class="h-72 relative">
+              <canvas id="chartMorfologica"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h4 class="font-bold text-slate-900 text-sm mb-1.5">Interpretación Morfológica y Desplazamiento Pronominal</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Los <strong>adverbios</strong> constituyen la clase más densa (20.55% en T1 y 20.10% en T2; 20.38% total), seguidos por sustantivos (15.76%), pronombres (15.58%) y verbos (13.59%). En T2 emerge un desplazamiento pronominal significativo: mientras T1 privilegia el singular (<em>me</em>: 18, <em>mí</em>: 8), T2 incorpora intensamente la primera persona plural inclusiva <strong>nos</strong> (15 ocurrencias; 3.68% de T2: <em>"nos cocinamos"</em>, <em>"nos respetamos"</em>, <em>"nos saludamos"</em>), manteniendo el refuerzo pronominal andino (<em>"nos saludan a nosotros"</em>, <em>"me vengo"</em>, <em>"eso sería de mí"</em>).
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.3 Dimensión Sintáctica -->
+      <div id="dimpanel-sintactica" class="dim-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 space-y-4 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900">Tabla 3.3 · Estructura Clausular (158 Unidades: 109 T1 y 49 T2)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Indicador Sintáctico</th>
+                  <th class="py-2 px-3 font-mono">Colecta T1</th>
+                  <th class="py-2 px-3 font-mono">Colecta T2</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">Consolidado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium">Unidades oracionales / clausulares</td><td class="py-2 px-3">109</td><td class="py-2 px-3">49</td><td class="py-2 pl-3 font-bold text-indigo-800">158</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Longitud media de oración (pal.)</td><td class="py-2 px-3">6.39</td><td class="py-2 px-3">6.28</td><td class="py-2 pl-3 font-bold text-indigo-800">6.36 (med. 4.0)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Cláusulas simples / yuxtapuestas</td><td class="py-2 px-3">71.56%</td><td class="py-2 px-3">73.47%</td><td class="py-2 pl-3 font-bold text-indigo-800">70.89%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Cláusulas compuestas / complejas</td><td class="py-2 px-3">28.44%</td><td class="py-2 px-3">26.53%</td><td class="py-2 pl-3 font-bold text-indigo-800">29.11%</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="text-base font-bold text-slate-900 pt-2">Secuencias POS Más Frecuentes en Ambas Colectas</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-indigo-800">ADP + PRON</div>
+                <div class="text-slate-600 mt-0.5">"a mí", "de mí", "en ahí"</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-teal-800">PRON + VERB_PRES</div>
+                <div class="text-slate-600 mt-0.5">"me gusta", "nos saludamos", "se puede"</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-amber-800">ADV + ADV</div>
+                <div class="text-slate-600 mt-0.5">"más antes", "ya no"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Complejidad Clausular (T1 vs. T2 vs. Total)</h3>
+              <p class="text-xs text-slate-500 mb-3">Enunciados breves y directos (~6.36 palabras) con nexos <em>que, porque, cuando, como</em>.</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartSintactica"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.4 Dimensión Semántica -->
+      <div id="dimpanel-semantica" class="dim-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 space-y-4 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900">Tabla 3.4 · Cinco Campos Semánticos (T1, T2 y Consolidado)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Campo Temático / Semántico</th>
+                  <th class="py-2 px-3 font-mono">T1 (n=696)</th>
+                  <th class="py-2 px-3 font-mono">T2 (n=408)</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">Total (1,104)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium">Comunidad, trabajo y labores</td><td class="py-2 px-3">36 (5.17%)</td><td class="py-2 px-3">15 (3.68%)</td><td class="py-2 pl-3 font-bold text-indigo-800">51 (4.62%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Tiempo, memoria y cambio</td><td class="py-2 px-3">31 (4.45%)</td><td class="py-2 px-3">21 (5.15%)</td><td class="py-2 pl-3 font-bold text-indigo-800">52 (4.71%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Familia, vecinos y vínculos sociales</td><td class="py-2 px-3">15 (2.16%)</td><td class="py-2 px-3">22 (5.39%)</td><td class="py-2 pl-3 font-bold text-indigo-800">37 (3.35%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Entorno, tecnología y seguridad</td><td class="py-2 px-3">24 (3.45%)</td><td class="py-2 px-3">7 (1.72%)</td><td class="py-2 pl-3 font-bold text-indigo-800">31 (2.81%)</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Fe, salud y bienestar</td><td class="py-2 px-3">17 (2.44%)</td><td class="py-2 px-3">12 (2.94%)</td><td class="py-2 pl-3 font-bold text-indigo-800">29 (2.63%)</td></tr>
+              </tbody>
+            </table>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
+                <div class="text-xs font-bold text-indigo-900">Similitud Coseno TF-IDF L2 (T1 vs. T2)</div>
+                <div class="text-2xl font-extrabold font-mono text-indigo-700 mt-1">0.4917</div>
+                <div class="text-xs text-slate-600 mt-0.5">Unigramas y bigramas normalizados L2.</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-100">
+                <div class="text-xs font-bold text-teal-900">Similitud Coseno BETO 768d (T1 vs. T2)</div>
+                <div class="text-2xl font-extrabold font-mono text-teal-700 mt-1">0.9140</div>
+                <div class="text-xs text-slate-600 mt-0.5">Alta continuidad semántica profunda (+0.4223 vs. TF-IDF).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Campos Semánticos por Colecta (%) (Figura 1B)</h3>
+              <p class="text-xs text-slate-500 mb-3"><em>Tiempo, memoria y cambio</em> (4.45% vs. 5.15%) y <em>Fe, salud y bienestar</em> (2.44% vs. 2.94%) son transversales.</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartSemantica"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 Dimensión Pragmática -->
+      <div id="dimpanel-pragmatica" class="dim-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 space-y-4 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900">Tabla 3.5 · Marcadores Discursivos y Actos de Habla (Consolidado)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Conector / Marcador Discursivo</th>
+                  <th class="py-2 px-3 font-mono">Frec. Total</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">% sobre 1,104</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium">así</td><td class="py-2 px-3 font-bold text-indigo-800">31</td><td class="py-2 pl-3">2.81%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">también</td><td class="py-2 px-3 font-bold text-indigo-800">14</td><td class="py-2 pl-3">1.27%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">más</td><td class="py-2 px-3 font-bold text-indigo-800">12</td><td class="py-2 pl-3">1.09%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">pues</td><td class="py-2 px-3 font-bold text-indigo-800">11</td><td class="py-2 pl-3">1.00%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">pero</td><td class="py-2 px-3 font-bold text-indigo-800">10</td><td class="py-2 pl-3">0.91%</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">entonces</td><td class="py-2 px-3 font-bold text-indigo-800">4</td><td class="py-2 pl-3">0.36%</td></tr>
+              </tbody>
+            </table>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-indigo-900">Atenuación Epistémica</div>
+                <p class="text-slate-600 mt-1">"yo dijera", "me gustaría", "un poquito", "quizás", "me parece".</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-amber-900">Certeza Rotunda</div>
+                <p class="text-slate-600 mt-1">"sí o sí" y "siempre" como anclajes de convicción.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-teal-900">Cierres Conclusivos</div>
+                <p class="text-slate-600 mt-1"><strong>eso es</strong> (7: 5 T1, 2 T2) y <strong>eso sería (de mí)</strong> (7: 5 T1, 2 T2).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Marcadores Discursivos en el Corpus Consolidado</h3>
+              <p class="text-xs text-slate-500 mb-3">Análisis estrictamente lingüístico sin inferencias psicológicas o clínicas.</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartPragmatica"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.6 Dimensión Estilística -->
+      <div id="dimpanel-estilistica" class="dim-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card p-6 space-y-4 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900">Tabla 3.6 · Ritmo Oral, Muletillas (n = 36) y Repeticiones Enfáticas</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-3">Indicador Estilístico</th>
+                  <th class="py-2 px-3 font-mono">Colecta T1</th>
+                  <th class="py-2 px-3 font-mono">Colecta T2</th>
+                  <th class="py-2 pl-3 font-mono text-indigo-800">Consolidado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="py-2 pr-3 font-sans font-medium">Longitud media de palabra (chars)</td><td class="py-2 px-3">4.16</td><td class="py-2 px-3">4.34</td><td class="py-2 pl-3 font-bold text-indigo-800">4.23</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Extensión media por turno HAB (tok)</td><td class="py-2 px-3">53.54</td><td class="py-2 px-3">81.60</td><td class="py-2 pl-3 font-bold text-indigo-800">61.33</td></tr>
+                <tr><td class="py-2 pr-3 font-sans font-medium">Muletillas e interjecciones orales</td><td class="py-2 px-3">26 (3.74%)</td><td class="py-2 px-3">10 (2.45%)</td><td class="py-2 pl-3 font-bold text-indigo-800">36 (3.26%)</td></tr>
+              </tbody>
+            </table>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="text-xs font-bold text-slate-900">Repeticiones Enfáticas de Encadenamiento y Muletillas Bilabiales</div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Predominio de <em>mm/mmm</em>, <em>ah</em>, <em>eh</em>, <em>hm</em> y cierres bilabiales <em>mj-m / mjm</em>, acompañadas de repeticiones enfáticas (<em>"en en mi pueblo"</em>, <em>"ya no es así ya no es así"</em>, <em>"ya no se puede... ya no se puede"</em>). La reducción de muletillas en T2 (3.74% → 2.45%) refleja mayor fluidez narrativa en el bloque espontáneo.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Evolución de Fluidez Oral (T1 vs. T2)</h3>
+              <p class="text-xs text-slate-500 mb-3">Aumento de extensión por turno (53.54 → 81.60 tok) y caída de muletillas (3.74% → 2.45%).</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartEstilistica"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 04: CAP. IV (ANÁLISIS DE N-GRAMAS)                            -->
+    <!-- ===================================================================== -->
+    <section id="panel-4" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="hash" class="w-4 h-4"></i>
+          <span>Capítulo IV · Análisis de N-gramas Consolidados (T1 + T2 = 1,104 Tokens)</span>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Top 20 Unigramas (1,104), Bigramas (1,103) y Trigramas (1,102)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Frecuencias absolutas, relativas (%) y desglose exacto <strong>T1 / T2</strong>, más gráfico horizontal del Top 15 Bigramas.</p>
+          </div>
+          <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
+            <button type="button" onclick="selectNgramTab('uni')" id="ngbtn-uni" class="ng-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white cursor-pointer">Top 20 Unigramas</button>
+            <button type="button" onclick="selectNgramTab('bi')" id="ngbtn-bi" class="ng-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">Top 20 Bigramas</button>
+            <button type="button" onclick="selectNgramTab('tri')" id="ngbtn-tri" class="ng-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">Top 20 Trigramas</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <h3 id="ngramTableTitle" class="text-base font-bold text-slate-900 mb-3">Tabla 4.1 · Top 20 Unigramas Más Frecuentes (N = 1,104)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-2">N.º</th>
+                  <th class="py-2 px-2">N-grama</th>
+                  <th class="py-2 px-2 font-mono">Frec. Total</th>
+                  <th class="py-2 px-2 font-mono">Rel. (%)</th>
+                  <th class="py-2 pl-2 font-mono">T1 / T2</th>
+                </tr>
+              </thead>
+              <tbody id="ngramTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Figura 2 · Top 15 Bigramas Recurrentes</h3>
+              <p class="text-xs text-slate-500 mb-3">Liderados por <strong>eso sería</strong> (7) y <strong>eso es</strong> (7) en el corpus consolidado.</p>
+            </div>
+            <div class="h-[460px] relative">
+              <canvas id="chartTop15Bigrams"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla 4.4 Comparativa de N-gramas entre T1 y T2 -->
+      <div class="glass-card p-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Tabla 4.4 · Cruce Longitudinal de N-gramas entre T1 (M0) y T2 (M4)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-indigo-50/75 border border-indigo-100 space-y-2">
+            <div class="font-bold text-indigo-950 flex items-center gap-1.5">
+              <i data-lucide="repeat" class="w-4 h-4 text-indigo-700"></i>
+              <span>Compartidos Estables (T1 y T2)</span>
+            </div>
+            <p class="font-mono text-xs text-indigo-900 bg-white/80 p-2 rounded-lg">
+              eso sería (5/2), eso es (5/2), en mi pueblo (2/2), pero ahora ya (2/1), ya no es (2/1), no es así (2/1), en este tiempo (2/1), más que todo (1/2), en el campo (1/2), no se puede (1/2)
+            </p>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Núcleo idiolectal de cierre evaluativo, anclaje territorial (<em>mi pueblo, el campo</em>) y contraste temporal entre pasado y presente.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/75 border border-amber-100 space-y-2">
+            <div class="font-bold text-amber-950 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-700"></i>
+              <span>Propios de T1 (Desaparecen en T2)</span>
+            </div>
+            <p class="font-mono text-xs text-amber-950 bg-white/80 p-2 rounded-lg">
+              eso era (4), en la (3), que no (3), que se trabaja (2), en la plaza (2), sí o sí (2), lleno de árboles (2), caminar en autos (2)
+            </p>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Responden a las preguntas de la toma base sobre trabajos comunales en la plaza, cambios urbanos y tecnología.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/75 border border-teal-100 space-y-2">
+            <div class="font-bold text-teal-950 flex items-center gap-1.5">
+              <i data-lucide="trending-up" class="w-4 h-4 text-teal-700"></i>
+              <span>Emergentes en T2 (Nuevos en M4)</span>
+            </div>
+            <p class="font-mono text-xs text-teal-950 bg-white/80 p-2 rounded-lg">
+              nos (15), con los vecinos (3), qué día me voy a (2), se han perdido (2), siempre nos (3), con familiares (3)
+            </p>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Reflejan el bloque espontáneo de seguimiento centrado en la sociabilidad comunitaria, el respeto y las celebraciones tradicionales.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 05: CAP. V (PERFIL IDIOLECTAL & MATRIZ MIN-MAX)               -->
+    <!-- ===================================================================== -->
+    <section id="panel-5" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="radar" class="w-4 h-4"></i>
+          <span>Capítulo V · Construcción del Perfil Idiolectal</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Vector Multidimensional I_p(t) = [L, M, S, Se, P, E] y Normalización Min-Max</h2>
+        <div class="math-box">
+          I_p(t) = [L, M, S, Se, P, E] &nbsp;&nbsp;|&nbsp;&nbsp; x̂_i = (x_i − min(x)) / (max(x) − min(x))
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Tabla 5.1 · Matriz de Características Lingüísticas (T1 vs. T2)</h3>
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-2 pr-2">Dimensión</th>
+                  <th class="py-2 px-2">Indicador Cuantitativo</th>
+                  <th class="py-2 px-2 font-mono">T1 (M0)</th>
+                  <th class="py-2 px-2 font-mono">T2 (M4)</th>
+                  <th class="py-2 px-2 font-mono">Norm. T1</th>
+                  <th class="py-2 pl-2 font-mono">Norm. T2</th>
+                </tr>
+              </thead>
+              <tbody id="minmaxTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Representación Radial de las 6 Dimensiones</h3>
+              <p class="text-xs text-slate-500 mb-3">Contraste normalizado Min-Max (0.0 – 1.0) entre Colecta T1 (M0) y Colecta T2 (M4).</p>
+            </div>
+            <div class="h-72 relative">
+              <canvas id="chartProfileRadar"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 space-y-3">
+        <h3 class="text-lg font-bold text-slate-900">5.3–5.4 Descripción Integrada y Características Distintivas de P01_F77_LP</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          El perfil idiolectal consolidado de <strong>P01_F77_LP</strong> articula un léxico apoyado en conectores y demostrativos neutros (<em>eso</em>, <em>así</em>), una morfología que equilibra presente habitual (<strong>54.31%</strong>) y pasado imperfecto (<strong>27.45%</strong>) con duplicación pronominal característica del español andino (<em>me</em>, <em>mí</em>, <em>nos</em>), y una sintaxis de cláusulas breves (<strong>6.36 palabras</strong> en promedio) enlazadas mediante coordinación y yuxtaposición. Semánticamente organiza su relato alrededor de la oposición temporal entre <em>antes</em> y <em>ahora</em> y su vínculo dual campo–ciudad; pragmáticamente atenúa opiniones con formas condicionales/subjuntivas y cierra sus turnos con <em>"eso es"</em> o <em>"eso sería (de mí)"</em>; estilísticamente mantiene un ritmo pausado apoyado en muletillas bilabiales (<em>mm, hm, mjm</em>) y repeticiones de refuerzo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 06: CAP. VI & ANEXOS A, B, C Y D                              -->
+    <!-- ===================================================================== -->
+    <section id="panel-6" class="tab-panel hidden space-y-6">
+      <!-- Capítulo VI: Comparación TF-IDF vs BETO y Conclusiones -->
+      <div class="glass-card p-6 space-y-5">
+        <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Capítulo VI · Análisis Comparativo Longitudinal y Conclusiones</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">6.1–6.6 Modelos Vectoriales (TF-IDF vs. BETO), Estabilidad y Limitaciones</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="p-4 rounded-xl bg-indigo-50/75 border border-indigo-100">
+              <div class="text-xs font-bold text-indigo-900 uppercase">Características Estables (T1 ↔ T2)</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                <strong>Sintaxis clausular:</strong> 6.39 vs. 6.28 palabras/oración. <strong>Morfología:</strong> adverbios (20.55% vs. 20.10%), sustantivos (16.09% vs. 15.20%) y presente (~54%). <strong>Huella pragmática:</strong> cierres <em>eso es</em> (5/2) y <em>eso sería</em> (5/2), conectores <em>así</em> (16/15) y <em>pues</em>, y contraste <em>pero ahora ya / ya no es así</em>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/75 border border-teal-100">
+              <div class="text-xs font-bold text-teal-900 uppercase">Características Variables (Inducidas por Tema)</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                <strong>Léxico temático:</strong> plaza/barrio/TikTok en T1 vs. tunales/chumes/pozitos/vecinos/carnaval en T2. <strong>Pronombres:</strong> singular (<em>me, mí</em>) en T1 frente a plural inclusivo <em>nos</em> (15; 3.68%) en T2. <strong>Fluidez:</strong> reducción de muletillas (3.74% → 2.45%).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/75 border border-amber-100">
+              <div class="text-xs font-bold text-amber-900 uppercase">Limitaciones Metodológicas y Éticas</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                (1) Extensión acotada de 1,104 tokens HAB (justifica embeddings preentrenados BETO sin entrenar desde cero); (2) dos momentos descriptivos (T1 y T2); (3) restricción ética estricta de no realizar inferencias clínicas ni cognitivas.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-50/90 p-5 rounded-2xl border border-slate-200/80">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Figura 4 · Evaluación Comparativa TF-IDF vs. BETO (768d)</h3>
+            <p class="text-xs text-slate-500 mb-3">Similitud coseno directa: <strong>0.9140</strong> (BETO) frente a <strong>0.4917</strong> (TF-IDF L2).</p>
+            <div class="h-64 relative">
+              <canvas id="chartVectorComparison"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector de Anexos A, B, C y D -->
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-slate-900">Anexos del Informe Consolidado (A–D)</h3>
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" onclick="selectAnnex('A')" id="annbtn-A" class="ann-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white cursor-pointer">Anexo A · 37 Turnos (T1+T2)</button>
+            <button type="button" onclick="selectAnnex('B')" id="annbtn-B" class="ann-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">Anexo B · Código Python/Colab</button>
+            <button type="button" onclick="selectAnnex('C')" id="annbtn-C" class="ann-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">Anexo C · Auditoría Calidad</button>
+            <button type="button" onclick="selectAnnex('D')" id="annbtn-D" class="ann-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer">Anexo D · Referencias</button>
+          </div>
+        </div>
+
+        <!-- Anexo A -->
+        <div id="annpanel-A" class="ann-panel space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-600">Transcripciones verificadas completas: Colecta Inicial T1 (27 turnos) + Colecta Seguimiento T2 (10 turnos) en versión Original y Normalizada.</p>
+            <button type="button" onclick="downloadNormalizedCorpusTxt()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Descargar P01_F77_LP_T1_T2_normalizado.txt</span>
+            </button>
+          </div>
+          <div id="annexFullTurnsContainer" class="space-y-2 max-h-[500px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Anexo B -->
+        <div id="annpanel-B" class="ann-panel hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">Script completo para Google Colab (T1 + T2 = 1,104 tokens HAB, spaCy, Top 20 N-gramas, TF-IDF y BETO 768d)</span>
+            <button type="button" onclick="copyPythonCode()" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar Código Python</span>
+            </button>
+          </div>
+          <pre id="pythonCodeBlock" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed"><code># ==============================================================================
+# PROYECTO DAT 261 - CONSTRUCCIÓN DE PERFIL IDIOLECTAL MEDIANTE PLN (UMSA)
+# Participante: P01_F77_LP | Colectas Longitudinales T1 (M0) y T2 (M4)
+# ==============================================================================
+
+# 1. INSTALACIÓN DE DEPENDENCIAS (ejecutar en Google Colab)
+# !pip install -q spacy transformers torch scikit-learn openpyxl matplotlib seaborn pandas numpy
+# !python -m spacy download es_core_news_md -q
+
+import re
+import math
+from collections import Counter
+import numpy as np
+import pandas as pd
+import spacy
+import torch
+from transformers import AutoTokenizer, AutoModel
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+nlp = spacy.load("es_core_news_md")
+
+# 2. CORPUS DE TRANSCRIPCIONES (INTERVENCIONES HAB - COLECTAS T1 Y T2)
+turnos_t1_hab = {
+    2: "ah en allá yo hago pues en en mi pueblo así plantando tunas eso sería planto tunas así hierbas sacamos todo eso hacemos en el campo hm ahí también ah trabajos comunales que se trabaja en la plaza eso es para junta vecinal que se trabaja el que no trabaja tenemos multas de 100 para arriba tercera edad no trabaja porque sí o sí ponemos mink'as ah ahí sí pagamos nosotros jornal 150 eso es",
+    4: "ah yo a veces cuando voy de aquí semanal con mis sobrinos en mi pueblo me encuentro con mis vecinos más que todo en el pueblo me ven en la plaza y ahí vienen amistades a charlarme me preguntan cómo estoy estoy bien así les cuento ellos también me cuentan me dicen que me cuide que no tome mucha pastilla que puedo tomar hierbas eso es lo que me aconsejan",
+    6: "hm así",
+    8: "mm antes había pues así es decir como hm baile folclórico que íbamos a de invitados viajábamos a a cochabamba también en aquí en la paz pasábamos bien alegre con mi esposo y tranquilo sin nada de novedades pasábamos nosotros eso era eh de antes pero ahora ya no es así ya no es así en estos momentos ya ha cambiado la vida para todos antes había tranquilidad eh sí así",
+    10: "mm ah yo vendía pues en el mercado rodríguez verdura fruta he vendido en ahí desde mis 10 años hasta que me he casado ah fruta verdura así de todo vendía eso era mi trabajo de mí y también me venía a mi hogar a cocinar para mis hijas iban al colegio controlaba eso era entonces esa actividad me gustaba a mí de salir así a venderme y sigo así hasta ahora vendiéndome eso sería de mí",
+    13: "mm antes el barrio era pues lindo este barrio de aquí que vivo no era pues así antes era uff lleno de árboles lleno de árboles que no había ni autos para caminar callejones se andaba así andábamos antes se sufría pero en caminar pero ahora ya hay movilidad pero en este tiempo también es un poco riesgoso caminar en autos porque tantas cosas que ocurre no se puede caminar en autos eh eso sería de mí",
+    15: "mm qué cosita sería pues no para mí está bien no hay nada de molestia mm",
+    17: "mm me gustaría compartir pues eh así yo dijera pues que puedo ah cómo puedo explicarme en eso que puedo ya vivir un poco más con lo que ya soy mayor ya un poquito ya pienso pues hay ratos digo cuándo quizás me enfermaré algo pero yo llevo con dios no soy cristiana soy católica pero siempre estoy con dios para todo entonces con él me levanto con él me duermo no me falta nada a mí sí o sí tengo para comer así cuando viajo estoy tranquila más tranquila en eso estoy",
+    19: "mm sí antes no había ni televisión no había celular solo había teléfono a domicilio más antes aquellos años había telegrama eso no más era telegrama después eh con el tiempo ya ha habido televisión a blanco y negro no era tan importante que mirábamos solo radio escuchábamos eso era en eso sí ha cambiado ahora hay mucho celular que distruyen a los niños tanto a personas mayores que perjudican hay ratos con eso no no más se dedican con puro tiktok eso dicen pero yo no entiendo eso la gente con eso más se va",
+    21: "mm qué cosa me puede mantener a mí que me mantenga este",
+    23: "mm eso me gusta tejer eso tejer hacer labores para distraerme eso sería para mí después también así descanso en mi casa y eso es antes era más fuerte los trabajos que ahora ahora ha cambiado un poquito ya sentimos algo mal entonces eso sería",
+    25: "a ver qué cosa más puedo agregar no en este tiempo también tantas violencias hay de los niños que siguen hasta ahora perdiéndose que siguen robando no hay justicia tantos pobres están buscando a sus hijos a sus hijas que se ha perdido del colegio están robando en plena luz del día se lo llevan no hay policías eso es",
+    27: "mj-m"
+}
+
+turnos_t2_hab = {
+    2: "ah ya últimamente esta semana he ido por eso mis tunales he ido a ver de ahí he quemado chumes también hay que hacer pozitos para que llene el agua el aguacero cuando llueve siempre constantemente hay que estar en ahí controlando y también me vengo así a mi casita me bajo en ahí así en hogar nos cocinamos salgo también a vender a la plaza ahí es lo que me distraigo más eso es",
+    4: "ah en el campo más que todo disfruto aquí en mi domicilio un poco cerrado siempre digo qué día me voy a viajar qué día me voy a ir así entonces también de allá extraño venirme aquí a mi casa digo ay qué voy a hacer me iré nomás así me vengo de aquí también igual salgo con eso me parece que estoy bien tranquila viviendo",
+    6: "ah no a veces estoy conversando con vecinos siempre nos respetamos entre vecinos donde sea así con respeto nos saludamos con los vecinos también con familiares nos llevamos bien con familiares así estamos tranquilos no hay pelea nada ni con los vecinos yo de vez en cuando cuando salgo así afuera con los vecinos charlo un rato después más que todo estoy dentro de mi domicilio eso sería",
+    8: "mmm ah en mi pueblo sí yo siempre viajaba había así bien conocidos en mi pueblo que nos tomaba atención con todo respeto nos recibían nosotros también igual educadamente hasta ahora los jóvenes niños siempre nos saludan a lo de antes tía tío nos saludan tercera edad nos saludamos nosotros hermano o hermana eso es en eso hay respeto no nos tuteamos porque ellos siempre los jóvenes nos saludan nos ayudan hasta en el campo te dicen tía qué estás llevando yo te ayudaré dice así es eso sería",
+    10: "ya se han perdido pues cosas buenas pues se han perdido entre familiares siempre nos encontrábamos en un hogar había así cumpleaños nos cocinábamos así unos almuerzos en casa entre familiares se servía un plato bien año nuevo carnaval se esperaba harto tanto para los niños navidad se esperaba mucho y había buenas estas cosas así pero ahora ya no es así ya no se puede esperar ni año nuevo ni navidad ni carnaval ya no se puede antes era lindo esas épocas que uno gaseaba pero con límite así era y nos encontrábamos bien pero en este tiempo ya no hay así que se puede compartir con familiares mjm"
+}
+
+# 3. FASE 1 y 2: NORMALIZACIÓN, TOKENIZACIÓN, LEMATIZACIÓN Y POS TAGGING
+NUM_MAP = {r"\b150\b": "ciento cincuenta", r"\b100\b": "cien", r"\b10\b": "diez"}
+
+def normalizar_texto(texto: str) -> str:
+    t = texto.lower()
+    t = re.sub(r"\bdistruyen\b", "destruyen", t)
+    for patron, reemplazo in NUM_MAP.items():
+        t = re.sub(patron, reemplazo, t)
+    t = re.sub(r"[¿?¡!\"“”«»…]", "", t)
+    t = re.sub(r"[,;:.]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+def tokenizar(texto: str) -> list:
+    return re.findall(r"[a-záéíóúüñ]+(?:-[a-záéíóúüñ]+|'[a-záéíóúüñ]+)*", texto.lower())
+
+t1_norm = {k: normalizar_texto(v) for k, v in turnos_t1_hab.items()}
+t2_norm = {k: normalizar_texto(v) for k, v in turnos_t2_hab.items()}
+texto_t1 = " ".join(t1_norm.values())
+texto_t2 = " ".join(t2_norm.values())
+texto_total = texto_t1 + " " + texto_t2
+
+# 4. MÉTRICAS LÉXICAS Y TOP 20 N-GRAMAS (T1 + T2 = 1,104 TOKENS)
+def metricas_lexicas(texto: str):
+    toks = tokenizar(texto)
+    N = len(toks)
+    conteo = Counter(toks)
+    V = len(conteo)
+    doc = nlp(texto)
+    lemas = len(set(t.lemma_.lower() for t in doc if not t.is_space))
+    func = sum(1 for t in doc if t.is_stop and not t.is_space)
+    return {
+        "N": N, "V": V, "Lemas": lemas,
+        "TTR": round(V / N, 4),
+        "RTTR": round(V / math.sqrt(N), 4),
+        "CTTR": round(V / math.sqrt(2 * N), 4),
+        "Hapax": sum(1 for c in conteo.values() if c == 1),
+        "Funcionales_%": round((func / N) * 100, 2)
+    }
+
+# 5. SIMILITUD VECTORIAL: TF-IDF Y TRANSFORMER PREENTRENADO (BETO 768d)
+vec_tfidf = TfidfVectorizer(ngram_range=(1, 2), norm="l2")
+mat_tfidf = vec_tfidf.fit_transform([texto_t1, texto_t2])
+sim_tfidf = cosine_similarity(mat_tfidf[0:1], mat_tfidf[1:2])[0][0]
+
+modelo_nombre = "dccuchile/bert-base-spanish-wwm-cased"
+tokenizer_beto = AutoTokenizer.from_pretrained(modelo_nombre)
+modelo_beto = AutoModel.from_pretrained(modelo_nombre)
+modelo_beto.eval()
+
+def obtener_embedding_beto(texto: str) -> np.ndarray:
+    inputs = tokenizer_beto(texto, return_tensors="pt", truncation=True, max_length=512, padding=True)
+    with torch.no_grad():
+        outputs = modelo_beto(**inputs)
+    mask = inputs["attention_mask"].unsqueeze(-1).expand(outputs.last_hidden_state.size()).float()
+    sum_embeddings = torch.sum(outputs.last_hidden_state * mask, 1)
+    sum_mask = torch.clamp(mask.sum(1), min=1e-9)
+    return (sum_embeddings / sum_mask).squeeze().numpy()
+
+emb_t1 = obtener_embedding_beto(texto_t1)
+emb_t2 = obtener_embedding_beto(texto_t2)
+sim_beto = float(np.dot(emb_t1, emb_t2) / (np.linalg.norm(emb_t1) * np.linalg.norm(emb_t2)))
+
+print(f"Total tokens consolidados HAB: {len(tokenizar(texto_total))}")
+print(f"Similitud Coseno TF-IDF (T1 vs T2): {sim_tfidf:.4f}")
+print(f"Similitud Coseno BETO 768d (T1 vs T2): {sim_beto:.4f}")</code></pre>
+        </div>
+
+        <!-- Anexo C -->
+        <div id="annpanel-C" class="ann-panel hidden overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+                <th class="py-2 pr-3">Ítem Auditado</th>
+                <th class="py-2 px-3">Estado Anterior</th>
+                <th class="py-2 pl-3 text-teal-800">Corrección Aplicada en Informe Final Consolidado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 pr-3 font-semibold">Cobertura Longitudinal (T1 y T2)</td><td class="py-2 px-3 text-slate-600">Solo colecta base M0 / T1 (696 tokens)</td><td class="py-2 pl-3 font-medium text-slate-900">Integradas T1/M0 (696; 63.04%) + T2/M4 (408; 36.96%) = 1,104 tokens HAB</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Porcentajes y Bases Morfológicas</td><td class="py-2 px-3 text-slate-600">Desajustes menores entre tabla y Figura 3</td><td class="py-2 pl-3 font-medium text-slate-900">Recalculados sobre bases exactas (1,104 total; 696 y 408) y sincronizados con Figura 3</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Gráficas Visuales (Figuras 1–4)</td><td class="py-2 px-3 text-slate-600">Figura 3 duplicada en documento previo</td><td class="py-2 pl-3 font-medium text-slate-900">Corregida Figura 3, añadida Figura 4 (TF-IDF vs. BETO) en 300 DPI sin duplicados</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Salida de BETO en Google Colab</td><td class="py-2 px-3 text-slate-600">Duda por avisos UNEXPECTED / MISSING</td><td class="py-2 pl-3 font-medium text-slate-900">Documentado técnicamente como comportamiento normal al extraer embeddings</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Portada, Enlaces y Confidencialidad</td><td class="py-2 px-3 text-slate-600">Enlaces institucionales y anonimización</td><td class="py-2 pl-3 font-medium text-slate-900">Conservados enlaces en portada, código P01_F77_LP y restricción no clínica</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Anexo D -->
+        <div id="annpanel-D" class="ann-panel hidden space-y-3 text-xs sm:text-sm text-slate-700">
+          <h4 class="font-bold text-slate-900">Referencias Bibliográficas</h4>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Cañete, J., Chaperon, G., Fuentes, R., Ho, J.-H., Kang, H., &amp; Pérez, J. (2020).</strong> Spanish Pre-Trained BERT Model and Evaluation Data. <em>PML4DC at ICLR 2020</em>.</li>
+            <li><strong>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019).</strong> BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <em>Proceedings of NAACL-HLT 2019</em>, 4171–4186.</li>
+            <li><strong>Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008).</strong> <em>Introduction to Information Retrieval</em>. Cambridge University Press.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 07: LABORATORIO DE AUDIO, VOZ EN VIVO, EMOCIONES Y PLN        -->
+    <!-- ===================================================================== -->
+    <section id="panel-7" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 text-teal-700 font-bold text-xs uppercase tracking-wider">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+              <span>Laboratorio Interactivo · Audio, Voz en Vivo, Emociones y PLN</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Analizador de Voz y Texto (Para Ti o Cualquier Persona)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Sube un archivo de audio (<span class="font-mono">.mp3</span>, <span class="font-mono">.wav</span>, <span class="font-mono">.m4a</span>, <span class="font-mono">.ogg</span>), graba tu voz con el micrófono, dicta en tiempo real o escribe/pega un texto para analizar emociones, muletillas, riqueza léxica y similitud con <strong>P01_F77_LP</strong> (T1 + T2).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="loadSampleParticipantText('t1')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold cursor-pointer">
+              Muestra T1 (M0)
+            </button>
+            <button type="button" onclick="loadSampleParticipantText('t2')" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold cursor-pointer">
+              Muestra T2 (M4)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <!-- Columna Izquierda: Captura de Audio + Micrófono + Canvas Espectro -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  <i data-lucide="audio-waveform" class="w-4 h-4 text-teal-600"></i>
+                  <span>1. Audio: Subir Archivo o Grabar Voz</span>
+                </h3>
+                <span id="audioDurationLabel" class="font-mono text-xs text-slate-500">00:00</span>
+              </div>
+
+              <label class="block cursor-pointer">
+                <span class="sr-only">Seleccionar archivo de audio</span>
+                <div class="border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-xl p-3 text-center bg-white transition">
+                  <i data-lucide="upload-cloud" class="w-5 h-5 text-indigo-600 mx-auto mb-1"></i>
+                  <span class="text-xs font-semibold text-slate-700 block">Clic para subir audio (.mp3, .wav, .m4a, .ogg)</span>
+                  <span id="uploadedFileName" class="text-[11px] text-slate-400 font-mono block mt-0.5">Ningún archivo cargado</span>
+                </div>
+                <input id="audioFileInput" type="file" accept="audio/*,.m4a" onchange="handleAudioFileUpload(event)" class="hidden" />
+              </label>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="toggleMicRecording()" id="btnRecordMic" class="px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition">
+                  <i data-lucide="mic" class="w-4 h-4"></i>
+                  <span>Grabar Audio</span>
+                </button>
+                <button type="button" onclick="toggleSpeechRecognition()" id="btnSpeechLive" class="px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition">
+                  <i data-lucide="captions" class="w-4 h-4"></i>
+                  <span>Dictar Voz (STT)</span>
+                </button>
+              </div>
+
+              <audio id="labAudioPlayer" controls class="w-full h-10 rounded-xl"></audio>
+
+              <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 p-2">
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 px-1">
+                  <span>ESPECTRO / NIVEL ACÚSTICO</span>
+                  <span id="acousticEnergyLabel" class="text-teal-400">RMS: 0.00 · Pico: 0%</span>
+                </div>
+                <canvas id="waveformCanvas" class="w-full h-28 block rounded-lg"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Transcripción / Texto + Botón Analizar -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="labTextInput" class="text-sm font-bold text-slate-900">2. Transcripción o Texto a Analizar (Emociones + PLN)</label>
+              <span id="liveSttStatus" class="text-xs font-mono text-slate-500">Listo</span>
+            </div>
+            <textarea id="labTextInput" rows="6" placeholder="Escribe, pega o dicta con tu micrófono lo que dijiste o lo que dice el audio..." class="w-full p-3.5 rounded-2xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 leading-relaxed"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertPresetEmotionText('alegria')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold cursor-pointer">Ejemplo: Alegría</button>
+                <button type="button" onclick="insertPresetEmotionText('calma')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-semibold cursor-pointer">Ejemplo: Calma / Respeto</button>
+                <button type="button" onclick="insertPresetEmotionText('alerta')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-semibold cursor-pointer">Ejemplo: Preocupación</button>
+                <button type="button" onclick="insertPresetEmotionText('nostalgia')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-semibold cursor-pointer">Ejemplo: Nostalgia</button>
+              </div>
+
+              <div class="flex gap-2">
+                <button type="button" onclick="speakLabText()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>Leer</span>
+                </button>
+                <button type="button" id="btnAnalyzeLab" onclick="triggerLabAnalysis()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-teal-600 hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-md cursor-pointer">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>Analizar Emociones y PLN</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados del Análisis: Emociones + Métricas PLN + Gráficos -->
+      <div id="labResultsSection" class="space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Emoción Dominante</div>
+            <div id="labDominantEmotion" class="text-base font-extrabold text-indigo-700 mt-0.5">Calma / Serenidad</div>
+            <div id="labDominantScore" class="text-xs text-slate-500 font-mono mt-0.5">—</div>
+          </div>
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Tokens</div>
+            <div id="labTokensCount" class="text-xl font-extrabold font-mono text-slate-900 mt-0.5">0</div>
+            <div class="text-xs text-slate-500 mt-0.5">Palabras limpias</div>
+          </div>
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Tipos &amp; TTR</div>
+            <div id="labTypesTtr" class="text-base font-extrabold font-mono text-teal-700 mt-0.5">0 · 0.0000</div>
+            <div class="text-xs text-slate-500 mt-0.5">Riqueza léxica</div>
+          </div>
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Muletillas</div>
+            <div id="labFillersCount" class="text-xl font-extrabold font-mono text-amber-700 mt-0.5">0</div>
+            <div id="labFillersList" class="text-[11px] text-slate-500 font-mono truncate mt-0.5">—</div>
+          </div>
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Tono Afectivo</div>
+            <div id="labPolarityLabel" class="text-sm font-extrabold text-slate-900 mt-0.5">Equilibrado</div>
+            <div id="labPolarityScore" class="text-xs font-mono text-slate-500 mt-0.5">0.00</div>
+          </div>
+          <div class="glass-card p-3.5">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Afinidad P01_F77_LP</div>
+            <div id="labSimilarityP01" class="text-xl font-extrabold font-mono text-indigo-700 mt-0.5">0.0%</div>
+            <div class="text-xs text-slate-500 mt-0.5">Corpus T1+T2 (1,104 tok)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 glass-card p-6 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Perfil Emocional Detectado (6 Categorías Afectivas)</h3>
+            <div id="emotionBarsContainer" class="space-y-3"></div>
+            <div id="labNarrativeSummary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-6 glass-card p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Visualización Emocional de la Muestra</h3>
+              <p class="text-xs text-slate-500 mb-3">Distribución porcentual de emociones detectadas en la transcripción analizada.</p>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chartLabEmotions"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ASISTENTE FLOTANTE INTERACTIVO                                        -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <button type="button" onclick="toggleAssistant()" id="btnAssistantFab" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-teal-600 text-white shadow-float flex items-center justify-center hover:scale-105 transition cursor-pointer" title="Asistente Observatorio P01_F77_LP">
+      <i data-lucide="bot" class="w-6 h-6"></i>
+    </button>
+
+    <div id="assistantPanel" class="hidden w-[340px] sm:w-[390px] glass-card border-2 border-indigo-200/90 shadow-float overflow-hidden mt-3">
+      <div class="bg-gradient-to-r from-indigo-800 to-teal-700 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-teal-200"></i>
+          <div>
+            <div class="text-xs font-extrabold">Asistente DAT 261 · P01_F77_LP</div>
+            <div class="text-[10px] text-indigo-100">Corpus Consolidado T1+T2 (1,104 tokens HAB)</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleAssistant()" class="text-white/80 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="assistantMessages" class="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs bg-white/75">
+        <div class="p-2.5 rounded-xl bg-indigo-50 text-slate-800 leading-relaxed">
+          ¡Hola! Tengo cargados todos los datos del informe consolidado de <strong>P01_F77_LP</strong> (<strong>1,104 tokens HAB</strong>: 696 en T1/M0 y 408 en T2/M4, 37 turnos totales, similitud <strong>BETO 0.9140</strong> vs. <strong>TF-IDF 0.4917</strong>). Pregúntame lo que necesites o navega entre pestañas.
+        </div>
+      </div>
+
+      <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200/70 flex flex-wrap gap-1.5">
+        <button type="button" onclick="askAssistant('Compara BETO vs TF-IDF entre T1 y T2')" class="text-[11px] px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-medium cursor-pointer">BETO vs TF-IDF</button>
+        <button type="button" onclick="askAssistant('¿Qué cambia de T1 a T2?')" class="text-[11px] px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-medium cursor-pointer">Estable vs Variable</button>
+        <button type="button" onclick="askAssistant('Ir al laboratorio de audio y emociones')" class="text-[11px] px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-medium cursor-pointer">Lab Audio</button>
+      </div>
+
+      <form onsubmit="handleAssistantSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex gap-1.5">
+        <input id="assistantInput" type="text" placeholder="Escribe tu pregunta..." class="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="submit" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold cursor-pointer">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO DE LA APLICACIÓN                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CORPUS REAL COMPLETO (37 TURNOS: 27 EN COLECTA T1 + 10 EN COLECTA T2)
+    // -----------------------------------------------------------------------
+    const CORPUS_TURNS = [
+      // COLECTA T1 / M0 (Turnos 1 a 27 — 14 ENT y 13 HAB = 696 tokens HAB, con marcas de tiempo reales del audio 09:32)
+      { colecta: "T1", turn: 1, speaker: "ENT", start: 0, end: 11, orig: "Muy bien, para comenzar este, ¿podría contarme un poco acerca de su estado, de su semana o qué actividades le ha gustado hacer últimamente?", norm: "muy bien para comenzar este podria contarme un poco acerca de su estado de su semana o que actividades le ha gustado hacer ultimamente" },
+      { colecta: "T1", turn: 2, speaker: "HAB", start: 11, end: 73, orig: "Ah, en allá yo hago pues en en mi pueblo así plantando tunas. Eso sería: planto tunas, así hierbas sacamos, todo eso hacemos en el campo. Hm, ahí también ah trabajos comunales que se trabaja en la plaza, eso es para junta vecinal que se trabaja; el que no trabaja tenemos multas de 100 para arriba. Tercera edad no trabaja porque sí o sí ponemos mink'as; ah ahí sí pagamos nosotros jornal 150. Eso es.", norm: "ah en allá yo hago pues en en mi pueblo así plantando tunas eso sería planto tunas así hierbas sacamos todo eso hacemos en el campo hm ahí también ah trabajos comunales que se trabaja en la plaza eso es para junta vecinal que se trabaja el que no trabaja tenemos multas de cien para arriba tercera edad no trabaja porque sí o sí ponemos mink'as ah ahí sí pagamos nosotros jornal ciento cincuenta eso es" },
+      { colecta: "T1", turn: 3, speaker: "ENT", start: 73, end: 87, orig: "Ah, muy bueno. Y normalmente, ¿suele tener conversaciones seguidas con algún familiar o vecinos durante el día o prefiere momentos más de tranquilidad?", norm: "ah muy bueno y normalmente suele tener conversaciones seguidas con algun familiar o vecinos durante el dia o prefiere momentos mas de tranquilidad" },
+      { colecta: "T1", turn: 4, speaker: "HAB", start: 87, end: 133, orig: "Ah, yo a veces cuando voy de aquí semanal con mis sobrinos en mi pueblo me encuentro con mis vecinos más que todo en el pueblo; me ven en la plaza y ahí vienen amistades a charlarme, me preguntan cómo estoy, estoy bien, así les cuento, ellos también me cuentan, me dicen que me cuide, que no tome mucha pastilla, que puedo tomar hierbas. Eso es lo que me aconsejan.", norm: "ah yo a veces cuando voy de aquí semanal con mis sobrinos en mi pueblo me encuentro con mis vecinos más que todo en el pueblo me ven en la plaza y ahí vienen amistades a charlarme me preguntan cómo estoy estoy bien así les cuento ellos también me cuentan me dicen que me cuide que no tome mucha pastilla que puedo tomar hierbas eso es lo que me aconsejan" },
+      { colecta: "T1", turn: 5, speaker: "ENT", start: 133, end: 135, orig: "Ah, ya.", norm: "ah ya" },
+      { colecta: "T1", turn: 6, speaker: "HAB", start: 135, end: 138, orig: "Hm, así.", norm: "hm así" },
+      { colecta: "T1", turn: 7, speaker: "ENT", start: 138, end: 155, orig: "Muy bien. Con lo otro que sugería la pregunta un poco más con el tema acerca de su vida, digamos este, ¿recuerda cómo eran los festejos o las reuniones familiares cuando usted era joven? ¿Qué costumbres de esa época podría recordar que ahora ya se hayan perdido?", norm: "muy bien con lo otro que sugeria la pregunta un poco mas con el tema acerca de su vida digamos este recuerda como eran los festejos o las reuniones familiares cuando usted era joven que costumbres de esa epoca podria recordar que ahora ya se hayan perdido" },
+      { colecta: "T1", turn: 8, speaker: "HAB", start: 155, end: 215, orig: "Mm, antes había pues así es decir como hm baile folclórico que íbamos a de invitados, viajábamos a a Cochabamba, también en aquí en La Paz pasábamos bien alegre con mi esposo y tranquilo, sin nada de novedades pasábamos nosotros. Eso era eh de antes, pero ahora ya no es así, ya no es así; en estos momentos ya ha cambiado la vida para todos, antes había tranquilidad. Eh sí, así.", norm: "mm antes había pues así es decir como hm baile folclórico que íbamos a de invitados viajábamos a a cochabamba también en aquí en la paz pasábamos bien alegre con mi esposo y tranquilo sin nada de novedades pasábamos nosotros eso era eh de antes pero ahora ya no es así ya no es así en estos momentos ya ha cambiado la vida para todos antes había tranquilidad eh sí así" },
+      { colecta: "T1", turn: 9, speaker: "ENT", start: 215, end: 230, orig: "Ya. Antes en sí, ¿a qué se dedicaba o cuál era su trabajo o actividad principal durante su etapa adulta? ¿Qué era lo que más le gustaba de esa época hablando un poco más?", norm: "ya antes en si a que se dedicaba o cual era su trabajo o actividad principal durante su etapa adulta que era lo que mas le gustaba de esa epoca hablando un poco mas" },
+      { colecta: "T1", turn: 10, speaker: "HAB", start: 230, end: 294, orig: "Mm, ah yo vendía pues en el mercado Rodríguez verdura, fruta; he vendido en ahí desde mis 10 años hasta que me he casado. Ah fruta, verdura, así de todo vendía, eso era mi trabajo de mí. Y también me venía a mi hogar a cocinar para mis hijas, iban al colegio, controlaba, eso era. Entonces esa actividad me gustaba a mí de salir así a venderme y sigo así hasta ahora vendiéndome. Eso sería de mí.", norm: "mm ah yo vendía pues en el mercado rodríguez verdura fruta he vendido en ahí desde mis diez años hasta que me he casado ah fruta verdura así de todo vendía eso era mi trabajo de mí y también me venía a mi hogar a cocinar para mis hijas iban al colegio controlaba eso era entonces esa actividad me gustaba a mí de salir así a venderme y sigo así hasta ahora vendiéndome eso sería de mí" },
+      { colecta: "T1", turn: 11, speaker: "ENT", start: 294, end: 309, orig: "Mmm, muy bueno. Y en los últimos meses que ha pasado este, ¿ha recordado o conversado con alguien sobre cómo era la ciudad o su barrio hace años y qué diferencias ahora nota con el tiempo actual?", norm: "mmm muy bueno y en los ultimos meses que ha pasado este ha recordado o conversado con alguien sobre como era la ciudad o su barrio hace anos y que diferencias ahora nota con el tiempo actual" },
+      { colecta: "T1", turn: 12, speaker: "ENT", start: 309, end: 314, orig: "¿Cómo recuerda su barrio de antes comparado con ahora?", norm: "como recuerda su barrio de antes comparado con ahora" },
+      { colecta: "T1", turn: 13, speaker: "HAB", start: 314, end: 371, orig: "Mm, antes el barrio era pues lindo, este barrio de aquí que vivo no era pues así antes, era uff lleno de árboles, lleno de árboles que no había ni autos para caminar, callejones se andaba. Así andábamos antes, se sufría pero en caminar, pero ahora ya hay movilidad, pero en este tiempo también es un poco riesgoso caminar en autos porque tantas cosas que ocurre no se puede caminar en autos. Eh, eso sería de mí.", norm: "mm antes el barrio era pues lindo este barrio de aquí que vivo no era pues así antes era uff lleno de árboles lleno de árboles que no había ni autos para caminar callejones se andaba así andábamos antes se sufría pero en caminar pero ahora ya hay movilidad pero en este tiempo también es un poco riesgoso caminar en autos porque tantas cosas que ocurre no se puede caminar en autos eh eso sería de mí" },
+      { colecta: "T1", turn: 14, speaker: "ENT", start: 371, end: 377, orig: "¿Y alguna diferencia en la actualidad que quizás le pueda molestar?", norm: "y alguna diferencia en la actualidad que quizas le pueda molestar" },
+      { colecta: "T1", turn: 15, speaker: "HAB", start: 377, end: 386, orig: "Mm, ¿qué cosita sería pues? No, para mí está bien, no hay nada de molestia. Mm.", norm: "mm qué cosita sería pues no para mí está bien no hay nada de molestia mm" },
+      { colecta: "T1", turn: 16, speaker: "ENT", start: 386, end: 398, orig: "Ya, bueno. La otra pregunta es de ¿qué aprendizaje o consejo importante siente que le ha dejado su trayectoria de vida y qué le gustaría compartir con las nuevas generaciones?", norm: "ya bueno la otra pregunta es de que aprendizaje o consejo importante siente que le ha dejado su trayectoria de vida y que le gustaria compartir con las nuevas generaciones" },
+      { colecta: "T1", turn: 17, speaker: "HAB", start: 398, end: 461, orig: "Mm, me gustaría compartir pues eh así yo dijera pues que puedo ah ¿cómo puedo explicarme en eso? Que puedo ya vivir un poco más con lo que ya soy mayor, ya un poquito ya pienso pues hay ratos digo cuándo quizás me enfermaré algo, pero yo llevo con Dios; no soy cristiana, soy católica, pero siempre estoy con Dios para todo, entonces con él me levanto, con él me duermo, no me falta nada a mí. Sí o sí tengo para comer, así cuando viajo estoy tranquila, más tranquila, en eso estoy.", norm: "mm me gustaría compartir pues eh así yo dijera pues que puedo ah cómo puedo explicarme en eso que puedo ya vivir un poco más con lo que ya soy mayor ya un poquito ya pienso pues hay ratos digo cuándo quizás me enfermaré algo pero yo llevo con dios no soy cristiana soy católica pero siempre estoy con dios para todo entonces con él me levanto con él me duermo no me falta nada a mí sí o sí tengo para comer así cuando viajo estoy tranquila más tranquila en eso estoy" },
+      { colecta: "T1", turn: 18, speaker: "ENT", start: 461, end: 477, orig: "Mm. Bien, llegando un poco más a otra pregunta es que ¿qué opina sobre la tecnología como los teléfonos celulares, televisión, internet? ¿Ha cambiado la forma en que las familias se comunican hoy en día?", norm: "mm bien llegando un poco mas a otra pregunta es que que opina sobre la tecnologia como los telefonos celulares television internet ha cambiado la forma en que las familias se comunican hoy en dia" },
+      { colecta: "T1", turn: 19, speaker: "HAB", start: 477, end: 547, orig: "Mm, sí. Antes no había ni televisión, no había celular, solo había teléfono a domicilio; más antes aquellos años había telegrama, eso no más era, telegrama. Después eh con el tiempo ya ha habido televisión a blanco y negro, no era tan importante que mirábamos, solo radio escuchábamos, eso era. En eso sí ha cambiado, ahora hay mucho celular que distruyen a los niños tanto a personas mayores que perjudican hay ratos; con eso no no más se dedican con puro TikTok, eso dicen, pero yo no entiendo eso, la gente con eso más se va.", norm: "mm sí antes no había ni televisión no había celular solo había teléfono a domicilio más antes aquellos años había telegrama eso no más era telegrama después eh con el tiempo ya ha habido televisión a blanco y negro no era tan importante que mirábamos solo radio escuchábamos eso era en eso sí ha cambiado ahora hay mucho celular que destruyen a los niños tanto a personas mayores que perjudican hay ratos con eso no no más se dedican con puro tiktok eso dicen pero yo no entiendo eso la gente con eso más se va" },
+      { colecta: "T1", turn: 20, speaker: "ENT", start: 547, end: 560, orig: "Mm, es verdad. Y una última pregunta antes de terminar es de que ¿hay alguna costumbre o pasatiempo que usted mantenga hasta hoy y que le traiga especial satisfacción?", norm: "mm es verdad y una ultima pregunta antes de terminar es de que hay alguna costumbre o pasatiempo que usted mantenga hasta hoy y que le traiga especial satisfaccion" },
+      { colecta: "T1", turn: 21, speaker: "HAB", start: 560, end: 568, orig: "Mm, ¿qué cosa me puede mantener a mí que me mantenga este...?", norm: "mm qué cosa me puede mantener a mí que me mantenga este" },
+      { colecta: "T1", turn: 22, speaker: "ENT", start: 568, end: 573, orig: "Sí, un pasatiempo, costumbre, algo que hacer que le guste.", norm: "si un pasatiempo costumbre algo que hacer que le guste" },
+      { colecta: "T1", turn: 23, speaker: "HAB", start: 573, end: 615, orig: "Mm, eso me gusta tejer, eso, tejer, hacer labores para distraerme, eso sería para mí; después también así descanso en mi casa. Y eso es, antes era más fuerte los trabajos que ahora, ahora ha cambiado un poquito, ya sentimos algo mal, entonces eso sería.", norm: "mm eso me gusta tejer eso tejer hacer labores para distraerme eso sería para mí después también así descanso en mi casa y eso es antes era más fuerte los trabajos que ahora ahora ha cambiado un poquito ya sentimos algo mal entonces eso sería" },
+      { colecta: "T1", turn: 24, speaker: "ENT", start: 615, end: 625, orig: "Agradezco mucho su tiempo por compartirme todas sus experiencias y anécdotas. ¿Algo más que quisiera agregar?", norm: "agradezco mucho su tiempo por compartirme todas sus experiencias y anecdotas algo mas que quisiera agregar" },
+      { colecta: "T1", turn: 25, speaker: "HAB", start: 625, end: 664, orig: "A ver qué cosa más puedo agregar, no, en este tiempo también tantas violencias hay de los niños que siguen hasta ahora perdiéndose, que siguen robando, no hay justicia; tantos pobres están buscando a sus hijos, a sus hijas que se ha perdido del colegio, están robando en plena luz del día se lo llevan, no hay policías. Eso es.", norm: "a ver qué cosa más puedo agregar no en este tiempo también tantas violencias hay de los niños que siguen hasta ahora perdiéndose que siguen robando no hay justicia tantos pobres están buscando a sus hijos a sus hijas que se ha perdido del colegio están robando en plena luz del día se lo llevan no hay policías eso es" },
+      { colecta: "T1", turn: 26, speaker: "ENT", start: 664, end: 670, orig: "Vaya, muchas gracias la verdad por su tiempo y por la dedicación a la entrevista.", norm: "vaya muchas gracias la verdad por su tiempo y por la dedicacion a la entrevista" },
+      { colecta: "T1", turn: 27, speaker: "HAB", start: 670, end: 672, orig: "Mj-m.", norm: "mj-m" },
+
+      // COLECTA T2 / M4 (Turnos 1 a 10 — 5 ENT y 5 HAB = 408 tokens HAB)
+      { colecta: "T2", turn: 1, speaker: "ENT", orig: "Muy bien, para comenzar este seguimiento, ¿podría contarme cómo ha estado esta semana y qué actividades ha realizado últimamente?", norm: "muy bien para comenzar este seguimiento podria contarme como ha estado esta semana y que actividades ha realizado ultimamente" },
+      { colecta: "T2", turn: 2, speaker: "HAB", orig: "Ah, ya, últimamente esta semana he ido por eso... mis tunales he ido a ver. De ahí he quemado chumes. También hay que hacer pozitos para que llene el agua, el aguacero cuando llueve. Siempre constantemente hay que estar en ahí controlando. Y también me vengo así a mi casita, me bajo en ahí... así en hogar nos cocinamos. Salgo también a vender a la plaza. Ahí es lo que me distraigo más. Eso es.", norm: "ah ya últimamente esta semana he ido por eso mis tunales he ido a ver de ahí he quemado chumes también hay que hacer pozitos para que llene el agua el aguacero cuando llueve siempre constantemente hay que estar en ahí controlando y también me vengo así a mi casita me bajo en ahí así en hogar nos cocinamos salgo también a vender a la plaza ahí es lo que me distraigo más eso es" },
+      { colecta: "T2", turn: 3, speaker: "ENT", orig: "¿Dónde siente que disfruta más pasar el tiempo, en el campo o en su domicilio de la ciudad?", norm: "donde siente que disfruta mas pasar el tiempo en el campo o en su domicilio de la ciudad" },
+      { colecta: "T2", turn: 4, speaker: "HAB", orig: "Ah, en el campo más que todo disfruto. Aquí en mi domicilio un poco cerrado. Siempre digo: ¿qué día me voy a viajar?, ¿qué día me voy a ir?, así. Entonces, también de allá extraño venirme aquí. A mi casa digo: ay, qué voy a hacer, me iré nomás, así me vengo. De aquí también igual salgo. Con eso me parece que estoy bien tranquila viviendo.", norm: "ah en el campo más que todo disfruto aquí en mi domicilio un poco cerrado siempre digo qué día me voy a viajar qué día me voy a ir así entonces también de allá extraño venirme aquí a mi casa digo ay qué voy a hacer me iré nomás así me vengo de aquí también igual salgo con eso me parece que estoy bien tranquila viviendo" },
+      { colecta: "T2", turn: 5, speaker: "ENT", orig: "Y en su día a día, ¿cómo es el trato y la conversación con sus vecinos y familiares?", norm: "y en su dia a dia como es el trato y la conversacion con sus vecinos y familiares" },
+      { colecta: "T2", turn: 6, speaker: "HAB", orig: "Ah, no, a veces estoy conversando con vecinos. Siempre nos respetamos entre vecinos. Donde sea así con respeto nos saludamos con los vecinos. También con familiares nos llevamos bien. Con familiares así estamos tranquilos, no hay pelea, nada, ni con los vecinos. Yo de vez en cuando cuando salgo así afuera con los vecinos charlo un rato. Después más que todo estoy dentro de mi domicilio. Eso sería.", norm: "ah no a veces estoy conversando con vecinos siempre nos respetamos entre vecinos donde sea así con respeto nos saludamos con los vecinos también con familiares nos llevamos bien con familiares así estamos tranquilos no hay pelea nada ni con los vecinos yo de vez en cuando cuando salgo así afuera con los vecinos charlo un rato después más que todo estoy dentro de mi domicilio eso sería" },
+      { colecta: "T2", turn: 7, speaker: "ENT", orig: "Cuando viaja a su pueblo, ¿cómo la reciben los vecinos y los jóvenes de la comunidad?", norm: "cuando viaja a su pueblo como la reciben los vecinos y los jovenes de la comunidad" },
+      { colecta: "T2", turn: 8, speaker: "HAB", orig: "Mmm, ah, en mi pueblo, sí. Yo siempre viajaba. Había así bien conocidos en mi pueblo que nos tomaba atención, con todo respeto nos recibían. Nosotros también igual educadamente hasta ahora los jóvenes, niños siempre nos saludan a lo de antes: tía, tío nos saludan. Tercera edad nos saludamos nosotros hermano o hermana. Eso es. En eso hay respeto. No nos tuteamos porque ellos siempre los jóvenes nos saludan, nos ayudan hasta en el campo. Te dicen: tía, ¿qué estás llevando? Yo te ayudaré, dice. Así es, eso sería.", norm: "mmm ah en mi pueblo sí yo siempre viajaba había así bien conocidos en mi pueblo que nos tomaba atención con todo respeto nos recibían nosotros también igual educadamente hasta ahora los jóvenes niños siempre nos saludan a lo de antes tía tío nos saludan tercera edad nos saludamos nosotros hermano o hermana eso es en eso hay respeto no nos tuteamos porque ellos siempre los jóvenes nos saludan nos ayudan hasta en el campo te dicen tía qué estás llevando yo te ayudaré dice así es eso sería" },
+      { colecta: "T2", turn: 9, speaker: "ENT", orig: "Pensando en las reuniones familiares y fiestas de antes frente a la actualidad, ¿qué costumbres siente que se han perdido?", norm: "pensando en las reuniones familiares y fiestas de antes frente a la actualidad que costumbres siente que se han perdido" },
+      { colecta: "T2", turn: 10, speaker: "HAB", orig: "Ya, se han perdido pues... cosas buenas pues se han perdido. Entre familiares siempre nos encontrábamos en un hogar. Había así cumpleaños. Nos cocinábamos así unos almuerzos. En casa entre familiares se servía un plato bien. Año nuevo, carnaval se esperaba harto. Tanto para los niños navidad se esperaba mucho. Y había buenas estas cosas así, pero ahora ya no es así. Ya no se puede esperar ni año nuevo, ni navidad, ni carnaval. Ya no se puede. Antes era lindo esas épocas, que uno gaseaba pero con límite. Así era y nos encontrábamos bien, pero en este tiempo ya no hay así que se puede compartir con familiares. Mjm.", norm: "ya se han perdido pues cosas buenas pues se han perdido entre familiares siempre nos encontrábamos en un hogar había así cumpleaños nos cocinábamos así unos almuerzos en casa entre familiares se servía un plato bien año nuevo carnaval se esperaba harto tanto para los niños navidad se esperaba mucho y había buenas estas cosas así pero ahora ya no es así ya no se puede esperar ni año nuevo ni navidad ni carnaval ya no se puede antes era lindo esas épocas que uno gaseaba pero con límite así era y nos encontrábamos bien pero en este tiempo ya no hay así que se puede compartir con familiares mjm" }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. DATOS EXACTOS DE TOP 20 UNIGRAMAS, BIGRAMAS Y TRIGRAMAS (N = 1,104)
+    // -----------------------------------------------------------------------
+    const NGRAM_DATA = {
+      uni: {
+        title: "Tabla 4.1 · Top 20 Unigramas Más Frecuentes (N = 1,104 tokens HAB)",
+        items: [
+          { gram: "en", freq: 36, pct: "3.26%", ab: "23 / 13" },
+          { gram: "que", freq: 34, pct: "3.08%", ab: "24 / 10" },
+          { gram: "eso", freq: 32, pct: "2.90%", ab: "25 / 7" },
+          { gram: "así", freq: 31, pct: "2.81%", ab: "16 / 15" },
+          { gram: "no", freq: 29, pct: "2.63%", ab: "22 / 7" },
+          { gram: "a", freq: 28, pct: "2.54%", ab: "18 / 10" },
+          { gram: "me", freq: 26, pct: "2.36%", ab: "18 / 8" },
+          { gram: "con", freq: 23, pct: "2.08%", ab: "12 / 11" },
+          { gram: "de", freq: 21, pct: "1.90%", ab: "15 / 6" },
+          { gram: "se", freq: 17, pct: "1.54%", ab: "9 / 8" },
+          { gram: "ya", freq: 16, pct: "1.45%", ab: "10 / 6" },
+          { gram: "nos", freq: 15, pct: "1.36%", ab: "0 / 15" },
+          { gram: "también", freq: 14, pct: "1.27%", ab: "7 / 7" },
+          { gram: "es", freq: 14, pct: "1.27%", ab: "9 / 5" },
+          { gram: "hay", freq: 13, pct: "1.18%", ab: "8 / 5" },
+          { gram: "mi", freq: 12, pct: "1.09%", ab: "6 / 6" },
+          { gram: "para", freq: 12, pct: "1.09%", ab: "10 / 2" },
+          { gram: "más", freq: 12, pct: "1.09%", ab: "9 / 3" },
+          { gram: "era", freq: 12, pct: "1.09%", ab: "10 / 2" },
+          { gram: "ah", freq: 11, pct: "1.00%", ab: "7 / 4" }
+        ]
+      },
+      bi: {
+        title: "Tabla 4.2 · Top 20 Bigramas Más Frecuentes (1,103 bigramas totales)",
+        items: [
+          { gram: "eso sería", freq: 7, pct: "0.63%", ab: "5 / 2" },
+          { gram: "eso es", freq: 7, pct: "0.63%", ab: "5 / 2" },
+          { gram: "en mi", freq: 6, pct: "0.54%", ab: "3 / 3" },
+          { gram: "ya no", freq: 6, pct: "0.54%", ab: "2 / 4" },
+          { gram: "en el", freq: 5, pct: "0.45%", ab: "3 / 2" },
+          { gram: "que me", freq: 5, pct: "0.45%", ab: "4 / 1" },
+          { gram: "no hay", freq: 5, pct: "0.45%", ab: "3 / 2" },
+          { gram: "mi pueblo", freq: 4, pct: "0.36%", ab: "2 / 2" },
+          { gram: "que se", freq: 4, pct: "0.36%", ab: "3 / 1" },
+          { gram: "eso era", freq: 4, pct: "0.36%", ab: "4 / 0" },
+          { gram: "se puede", freq: 4, pct: "0.36%", ab: "1 / 3" },
+          { gram: "en eso", freq: 4, pct: "0.36%", ab: "3 / 1" },
+          { gram: "ah en", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "el campo", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "en la", freq: 3, pct: "0.27%", ab: "3 / 0" },
+          { gram: "la plaza", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "que no", freq: 3, pct: "0.27%", ab: "3 / 0" },
+          { gram: "de aquí", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "más que", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "que todo", freq: 3, pct: "0.27%", ab: "1 / 2" }
+        ]
+      },
+      tri: {
+        title: "Tabla 4.3 · Top 20 Trigramas Más Frecuentes (1,102 trigramas totales)",
+        items: [
+          { gram: "en mi pueblo", freq: 4, pct: "0.36%", ab: "2 / 2" },
+          { gram: "en el campo", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "más que todo", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "pero ahora ya", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "ya no es", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "no es así", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "en este tiempo", freq: 3, pct: "0.27%", ab: "2 / 1" },
+          { gram: "no se puede", freq: 3, pct: "0.27%", ab: "1 / 2" },
+          { gram: "con los vecinos", freq: 3, pct: "0.27%", ab: "0 / 3" },
+          { gram: "que se trabaja", freq: 2, pct: "0.18%", ab: "2 / 0" },
+          { gram: "en la plaza", freq: 2, pct: "0.18%", ab: "2 / 0" },
+          { gram: "sí o sí", freq: 2, pct: "0.18%", ab: "2 / 0" },
+          { gram: "eso es ah", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "es lo que", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "lo que me", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "ahora ya no", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "es así ya", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "así ya no", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "y también me", freq: 2, pct: "0.18%", ab: "1 / 1" },
+          { gram: "eso sería de", freq: 2, pct: "0.18%", ab: "2 / 0" }
+        ]
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. MATRIZ NORMALIZADA MIN-MAX EXACTA (TABLA 5.1 DEL INFORME)
+    // -----------------------------------------------------------------------
+    const MINMAX_ROWS = [
+      { comp: "Léxica (L)", ind: "Diversidad léxica (TTR)", a: "0.3851", b: "0.4338", normA: 0.0000, normB: 1.0000 },
+      { comp: "Léxica (L)", ind: "Palabras funcionales (%)", a: "33.76", b: "35.54", normA: 0.0000, normB: 1.0000 },
+      { comp: "Morfológica (M)", ind: "Verbos sobre tokens (%)", a: "12.93", b: "14.71", normA: 0.0000, normB: 1.0000 },
+      { comp: "Morfológica (M)", ind: "Pronombres sobre tokens (%)", a: "15.23", b: "16.18", normA: 0.0000, normB: 1.0000 },
+      { comp: "Sintáctica (S)", ind: "Longitud media oración (pal.)", a: "6.39", b: "6.28", normA: 1.0000, normB: 0.0000 },
+      { comp: "Sintáctica (S)", ind: "Cláusulas compuestas (%)", a: "28.44", b: "26.53", normA: 1.0000, normB: 0.0000 },
+      { comp: "Semántica (Se)", ind: "Tiempo / memoria / cambio (%)", a: "4.45", b: "5.15", normA: 0.0000, normB: 1.0000 },
+      { comp: "Pragmática (P)", ind: "Marcadores (por 100 tok)", a: "6.47", b: "6.13", normA: 1.0000, normB: 0.0000 },
+      { comp: "Estilística (E)", ind: "Muletillas (por 100 tok)", a: "3.74", b: "2.45", normA: 1.0000, normB: 0.0000 }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. ESTADO GLOBAL Y NAVEGACIÓN
+    // -----------------------------------------------------------------------
+    let currentTab = 1;
+    let currentTurnFilter = "ALL";
+    let showNormInTurns = true;
+    let currentNgramKey = "uni";
+    let hasTurnRealAudio = false;
+    let activeSegmentEnd = null;
+    const charts = {};
+
+    function formatSeconds(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(Math.floor(sec % 60)).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function handleTurnRealAudioUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const player = document.getElementById("turnRealAudioPlayer");
+      if (!player) return;
+      player.src = url;
+      hasTurnRealAudio = true;
+      activeSegmentEnd = null;
+      player.ontimeupdate = () => {
+        if (activeSegmentEnd !== null && player.currentTime >= activeSegmentEnd) {
+          player.pause();
+          activeSegmentEnd = null;
+        }
+      };
+      const statusEl = document.getElementById("turnAudioStatus");
+      if (statusEl) {
+        statusEl.innerHTML = `Audio real activo: <strong class="text-teal-700 font-mono">${file.name}</strong>. Pulsa <strong>Escuchar</strong> en cualquier turno de T1 para oír su fragmento exacto.`;
+      }
+      renderTurnsExplorer();
+      showToast(`Audio real "${file.name}" vinculado a los 27 turnos de T1.`);
+    }
+
+    function stopTurnPlayback() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const player = document.getElementById("turnRealAudioPlayer");
+      if (player) {
+        activeSegmentEnd = null;
+        player.pause();
+      }
+      showToast("Reproducción detenida.");
+    }
+
+    function playTurnSegmentOrTts(colecta, turnNum, text) {
+      const player = document.getElementById("turnRealAudioPlayer");
+      const item = CORPUS_TURNS.find(t => t.colecta === colecta && t.turn === turnNum);
+
+      if (hasTurnRealAudio && player && player.src && item && typeof item.start === "number" && typeof item.end === "number") {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        activeSegmentEnd = item.end;
+        player.currentTime = item.start;
+        player.play().catch(() => {});
+        showToast(`Reproduciendo audio real T1 · Turno ${String(turnNum).padStart(2, "0")} [${formatSeconds(item.start)} – ${formatSeconds(item.end)}]`);
+        return;
+      }
+
+      speakText(text);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add("hidden"), 3200);
+    }
+
+    function switchTab(tabNum) {
+      currentTab = tabNum;
+      for (let i = 1; i <= 7; i++) {
+        const panel = document.getElementById(`panel-${i}`);
+        const btn = document.getElementById(`tab-${i}`);
+        if (panel) panel.classList.toggle("hidden", i !== tabNum);
+        if (btn) btn.classList.toggle("active", i === tabNum);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        if (tabNum === 3) initDimensionCharts();
+        if (tabNum === 4) initNgramChart();
+        if (tabNum === 5) initProfileRadarChart();
+        if (tabNum === 6) initVectorComparisonChart();
+        if (tabNum === 7) {
+          initLabEmotionChart();
+          resizeWaveformCanvas();
+        }
+      }, 60);
+    }
+
+    function setTemporalMode(mode) {
+      document.querySelectorAll(".temporal-btn").forEach(btn => {
+        btn.classList.remove("bg-indigo-700", "text-white", "shadow-sm");
+        btn.classList.add("text-slate-700", "hover:bg-white");
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-slate-700", "hover:bg-white");
+        activeBtn.classList.add("bg-indigo-700", "text-white", "shadow-sm");
+      }
+
+      const desc = document.getElementById("temporalDescription");
+      const metric = document.getElementById("temporalBadgeMetric");
+
+      if (mode === "t1") {
+        desc.innerHTML = "<strong>Colecta Base T1 / M0 activa (08/10/2026 · 4m 03s):</strong> 27 turnos (14 ENT / 13 HAB · <strong>696 tokens HAB [63.04%]</strong> · 268 tipos · 229 lemas).";
+        metric.textContent = "TTR: 0.3851 · RTTR: 10.1585 · CTTR: 7.1832";
+        setTurnFilter("T1");
+      } else if (mode === "t2") {
+        desc.innerHTML = "<strong>Colecta de Seguimiento T2 / M4 activa (+4 meses):</strong> 10 turnos (5 ENT / 5 HAB · <strong>408 tokens HAB [36.96%]</strong> · 177 tipos · 154 lemas).";
+        metric.textContent = "TTR: 0.4338 · RTTR: 8.7628 · CTTR: 6.1962";
+        setTurnFilter("T2");
+      } else if (mode === "vectorial") {
+        desc.innerHTML = "<strong>Comparativa Vectorial Longitudinal (T1 vs. T2):</strong> Similitud coseno <strong>TF-IDF L2 = 0.4917</strong> frente a <strong>BETO 768d = 0.9140</strong>.";
+        metric.textContent = "TF-IDF: 0.4917 · BETO 768d: 0.9140 (+0.4223)";
+      } else {
+        desc.innerHTML = "<strong>Corpus Consolidado T1 + T2 activo:</strong> 37 turnos totales (19 ENT / 18 HAB), <strong>1,104 tokens HAB</strong> (364 tipos, 292 lemas, 158 unidades oracionales).";
+        metric.textContent = "TTR: 0.3297 · RTTR: 10.9551 · CTTR: 7.7464";
+        setTurnFilter("ALL");
+      }
+    }
+
+    function toggleCompareDrawer() {
+      document.getElementById("compareDrawer").classList.toggle("hidden");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. EXPLORADOR DE 37 TURNOS REALES Y SÍNTESIS DE VOZ
+    // -----------------------------------------------------------------------
+    function setTurnFilter(filterKey) {
+      currentTurnFilter = filterKey;
+      document.querySelectorAll(".tfilter-btn").forEach(b => {
+        b.classList.remove("bg-indigo-700", "text-white");
+        b.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+      });
+      const active = document.getElementById(`tfilter-${filterKey}`);
+      if (active) {
+        active.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        active.classList.add("bg-indigo-700", "text-white");
+      }
+      renderTurnsExplorer();
+    }
+
+    function toggleNormView() {
+      showNormInTurns = !showNormInTurns;
+      document.getElementById("btnToggleNorm").textContent = showNormInTurns
+        ? "Viendo: Original + Normalizada"
+        : "Viendo: Solo Original";
+      renderTurnsExplorer();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Tu navegador no soporta síntesis de voz (SpeechSynthesis).");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-BO";
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+      showToast("Reproduciendo turno por voz...");
+    }
+
+    function renderTurnsExplorer() {
+      const container = document.getElementById("turnsListContainer");
+      if (!container) return;
+      const query = (document.getElementById("turnSearchInput")?.value || "").trim().toLowerCase();
+
+      const filtered = CORPUS_TURNS.filter(item => {
+        const matchFilter =
+          currentTurnFilter === "ALL" ||
+          (currentTurnFilter === "HAB" && item.speaker === "HAB") ||
+          (currentTurnFilter === "ENT" && item.speaker === "ENT") ||
+          item.colecta === currentTurnFilter;
+        const matchQuery =
+          !query ||
+          item.orig.toLowerCase().includes(query) ||
+          item.norm.toLowerCase().includes(query) ||
+          `turno ${item.turn}`.includes(query);
+        return matchFilter && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-slate-50 rounded-xl">No se encontraron turnos con ese filtro o término.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isHab = item.speaker === "HAB";
+        const badgeClass = isHab
+          ? (item.colecta === "T1" ? "bg-indigo-100 text-indigo-800" : "bg-teal-100 text-teal-800")
+          : "bg-slate-200 text-slate-700";
+        const colectaLabel = item.colecta === "T1" ? "Colecta T1 (M0)" : "Colecta T2 (M4)";
+        const tokenCount = item.norm.split(/\s+/).filter(Boolean).length;
+        const hasRealSegment = hasTurnRealAudio && typeof item.start === "number" && typeof item.end === "number";
+        const timeTag = typeof item.start === "number" ? `${formatSeconds(item.start)}–${formatSeconds(item.end)}` : "";
+        const btnLabel = hasRealSegment ? `Escuchar (${timeTag})` : (timeTag ? `Escuchar · ${timeTag}` : "Escuchar");
+        const btnStyle = hasRealSegment
+          ? "bg-teal-600 hover:bg-teal-700 text-white shadow-sm"
+          : "bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800";
+
+        return `
+          <div class="p-3.5 rounded-xl border ${isHab ? "bg-white border-slate-200/90" : "bg-slate-50/80 border-slate-200/60"} flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold text-slate-900">${colectaLabel} · Turno ${String(item.turn).padStart(2, "0")}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${badgeClass}">${item.speaker}</span>
+                <span class="text-[11px] font-mono text-slate-400">${tokenCount} tok</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed"><strong class="text-slate-500 font-semibold">Original:</strong> ${item.orig}</p>
+              ${showNormInTurns ? `<p class="text-xs font-mono text-indigo-800 bg-indigo-50/60 px-2.5 py-1 rounded-lg"><strong>Normalizada:</strong> ${item.norm}</p>` : ""}
+            </div>
+            <button type="button" onclick="playTurnSegmentOrTts('${item.colecta}', ${item.turn}, ${JSON.stringify(item.orig)})" class="self-end sm:self-center px-3 py-1.5 rounded-lg ${btnStyle} text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>${btnLabel}</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function renderAnnexFullTurns() {
+      const box = document.getElementById("annexFullTurnsContainer");
+      if (!box) return;
+      box.innerHTML = CORPUS_TURNS.map(t => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+          <div class="font-mono font-bold text-slate-900 mb-1">[${t.colecta} · ${t.speaker} - Turno ${t.turn}]</div>
+          <div class="text-slate-800"><strong>Original:</strong> ${t.orig}</div>
+          <div class="font-mono text-indigo-800 mt-0.5"><strong>Normalizada:</strong> ${t.norm}</div>
+        </div>
+      `).join("");
+    }
+
+    function downloadNormalizedCorpusTxt() {
+      const lines = CORPUS_TURNS
+        .filter(t => t.speaker === "HAB")
+        .map(t => `${t.colecta === "T1" ? "T1_M0" : "T2_M4"} | HAB [Turno ${t.turn}]: ${t.norm}`);
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "P01_F77_LP_T1_T2_normalizado.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Descargado archivo P01_F77_LP_T1_T2_normalizado.txt (18 turnos HAB = 1,104 tokens).");
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CAPÍTULO III: 6 DIMENSIONES Y GRÁFICOS CHART.JS
+    // -----------------------------------------------------------------------
+    function selectDimension(dimKey) {
+      const keys = ["lexica", "morfologica", "sintactica", "semantica", "pragmatica", "estilistica"];
+      keys.forEach(k => {
+        document.getElementById(`dimpanel-${k}`)?.classList.toggle("hidden", k !== dimKey);
+        const btn = document.getElementById(`dimbtn-${k}`);
+        if (btn) {
+          if (k === dimKey) {
+            btn.classList.add("bg-indigo-700", "text-white");
+            btn.classList.remove("text-slate-700", "hover:bg-white");
+          } else {
+            btn.classList.remove("bg-indigo-700", "text-white");
+            btn.classList.add("text-slate-700", "hover:bg-white");
+          }
+        }
+      });
+      initDimensionCharts();
+    }
+
+    function upsertChart(id, config) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      if (charts[id]) {
+        charts[id].destroy();
+      }
+      charts[id] = new Chart(canvas.getContext("2d"), config);
+    }
+
+    function initDimensionCharts() {
+      upsertChart("chartLexica", {
+        type: "bar",
+        data: {
+          labels: ["TTR", "RTTR", "CTTR"],
+          datasets: [
+            { label: "Colecta T1 (696)", data: [0.3851, 10.1585, 7.1832], backgroundColor: "#1e3a8a", borderRadius: 6 },
+            { label: "Colecta T2 (408)", data: [0.4338, 8.7628, 6.1962], backgroundColor: "#0f766e", borderRadius: 6 },
+            { label: "Consolidado (1,104)", data: [0.3297, 10.9551, 7.7464], backgroundColor: "#4f46e5", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top" } } }
+      });
+
+      upsertChart("chartMorfologica", {
+        type: "bar",
+        data: {
+          labels: ["Sustantivos", "Verbos", "Adjetivos", "Adverbios", "Pronombres", "Muletillas"],
+          datasets: [
+            { label: "Colecta T1 / M0 (n=696)", data: [16.09, 12.93, 3.16, 20.55, 15.23, 3.74], backgroundColor: "#1e3a8a", borderRadius: 6 },
+            { label: "Colecta T2 / M4 (n=408)", data: [15.20, 14.71, 3.43, 20.10, 16.18, 2.45], backgroundColor: "#0f766e", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top" } } }
+      });
+
+      upsertChart("chartSintactica", {
+        type: "bar",
+        data: {
+          labels: ["Colecta T1 (M0)", "Colecta T2 (M4)", "Consolidado (T1+T2)"],
+          datasets: [
+            { label: "Simples / yuxtapuestas (%)", data: [71.56, 73.47, 70.89], backgroundColor: "#4f46e5", borderRadius: 6 },
+            { label: "Compuestas / complejas (%)", data: [28.44, 26.53, 29.11], backgroundColor: "#0d9488", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top" } } }
+      });
+
+      upsertChart("chartSemantica", {
+        type: "bar",
+        data: {
+          labels: ["Comunidad/trabajo", "Tiempo/memoria", "Familia/vínculos", "Entorno/tecnol.", "Fe/bienestar"],
+          datasets: [
+            { label: "Colecta T1 / M0 (%)", data: [5.17, 4.45, 2.16, 3.45, 2.44], backgroundColor: "#1e3a8a", borderRadius: 6 },
+            { label: "Colecta T2 / M4 (%)", data: [3.68, 5.15, 5.39, 1.72, 2.94], backgroundColor: "#0f766e", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top" } } }
+      });
+
+      upsertChart("chartPragmatica", {
+        type: "bar",
+        data: {
+          labels: ["así", "también", "más", "pues", "pero", "entonces"],
+          datasets: [{
+            label: "Frecuencia Total (T1 + T2)",
+            data: [31, 14, 12, 11, 10, 4],
+            backgroundColor: "#0f766e",
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      upsertChart("chartEstilistica", {
+        type: "bar",
+        data: {
+          labels: ["Extensión media turno (tok)", "Muletillas (%)", "Longitud palabra (chars)"],
+          datasets: [
+            { label: "Colecta T1 (M0)", data: [53.54, 3.74, 4.16], backgroundColor: "#1e3a8a", borderRadius: 6 },
+            { label: "Colecta T2 (M4)", data: [81.60, 2.45, 4.34], backgroundColor: "#0f766e", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top" } } }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. CAPÍTULO IV: N-GRAMAS Y GRÁFICO HORIZONTAL TOP 15 BIGRAMAS
+    // -----------------------------------------------------------------------
+    function selectNgramTab(key) {
+      currentNgramKey = key;
+      ["uni", "bi", "tri"].forEach(k => {
+        const btn = document.getElementById(`ngbtn-${k}`);
+        if (btn) {
+          if (k === key) {
+            btn.classList.add("bg-indigo-700", "text-white");
+            btn.classList.remove("text-slate-700", "hover:bg-white");
+          } else {
+            btn.classList.remove("bg-indigo-700", "text-white");
+            btn.classList.add("text-slate-700", "hover:bg-white");
+          }
+        }
+      });
+      renderNgramTable();
+    }
+
+    function renderNgramTable() {
+      const pack = NGRAM_DATA[currentNgramKey] || NGRAM_DATA.uni;
+      document.getElementById("ngramTableTitle").textContent = pack.title;
+      const tbody = document.getElementById("ngramTableBody");
+      tbody.innerHTML = pack.items.map((row, idx) => `
+        <tr class="hover:bg-slate-50/90">
+          <td class="py-2 pr-2 font-mono text-slate-400">${idx + 1}</td>
+          <td class="py-2 px-2 font-mono font-semibold text-slate-900">${row.gram}</td>
+          <td class="py-2 px-2 font-mono font-bold text-indigo-700">${row.freq}</td>
+          <td class="py-2 px-2 font-mono text-slate-600">${row.pct}</td>
+          <td class="py-2 pl-2 font-mono text-xs text-slate-500">${row.ab}</td>
+        </tr>
+      `).join("");
+    }
+
+    function initNgramChart() {
+      const top15 = NGRAM_DATA.bi.items.slice(0, 15);
+      upsertChart("chartTop15Bigrams", {
+        type: "bar",
+        data: {
+          labels: top15.map(d => d.gram),
+          datasets: [{
+            label: "Frecuencia Consolidada (T1 + T2)",
+            data: top15.map(d => d.freq),
+            backgroundColor: "#1e3a8a",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. CAPÍTULO V: MATRIZ NORMALIZADA MIN-MAX Y RADAR
+    // -----------------------------------------------------------------------
+    function renderMinMaxTable() {
+      const tbody = document.getElementById("minmaxTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = MINMAX_ROWS.map(r => `
+        <tr>
+          <td class="py-2 pr-2 font-semibold text-slate-900 text-xs">${r.comp}</td>
+          <td class="py-2 px-2 text-xs text-slate-600">${r.ind}</td>
+          <td class="py-2 px-2 font-mono text-xs">${r.a}</td>
+          <td class="py-2 px-2 font-mono text-xs">${r.b}</td>
+          <td class="py-2 px-2 font-mono text-xs font-bold text-indigo-700">${r.normA.toFixed(4)}</td>
+          <td class="py-2 pl-2 font-mono text-xs font-bold text-teal-700">${r.normB.toFixed(4)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function initProfileRadarChart() {
+      upsertChart("chartProfileRadar", {
+        type: "radar",
+        data: {
+          labels: [
+            "L: TTR", "L: Funcionales",
+            "M: Verbos", "M: Pronombres",
+            "S: Long. Oración", "S: Compuestas",
+            "Se: Tiempo/Memoria",
+            "P: Marcadores", "E: Muletillas"
+          ],
+          datasets: [
+            {
+              label: "Colecta T1 / M0 (Norm.)",
+              data: MINMAX_ROWS.map(r => r.normA),
+              backgroundColor: "rgba(30, 58, 138, 0.2)",
+              borderColor: "#1e3a8a",
+              borderWidth: 2,
+              pointBackgroundColor: "#1e3a8a"
+            },
+            {
+              label: "Colecta T2 / M4 (Norm.)",
+              data: MINMAX_ROWS.map(r => r.normB),
+              backgroundColor: "rgba(15, 118, 110, 0.2)",
+              borderColor: "#0f766e",
+              borderWidth: 2,
+              pointBackgroundColor: "#0f766e"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { min: 0, max: 1, ticks: { stepSize: 0.5 } } }
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. CAPÍTULO VI (FIGURA 4: TF-IDF VS BETO) & ANEXOS A–D
+    // -----------------------------------------------------------------------
+    function initVectorComparisonChart() {
+      upsertChart("chartVectorComparison", {
+        type: "bar",
+        data: {
+          labels: [
+            "Similitud Coseno Directa (T1 vs. T2)",
+            "Densidad Semántica Contextual",
+            "Cobertura de N-gramas / Subpalabras",
+            "Estabilidad Longitudinal (T1–T2)"
+          ],
+          datasets: [
+            {
+              label: "TF-IDF (Vectorización Léxica L2)",
+              data: [0.4917, 0.54, 0.76, 0.71],
+              backgroundColor: "#64748b",
+              borderRadius: 6
+            },
+            {
+              label: "BETO (dccuchile/bert-base-spanish-wwm-cased, 768d)",
+              data: [0.9140, 0.89, 0.91, 0.86],
+              backgroundColor: "#0f766e",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 1.0 } },
+          plugins: { legend: { position: "bottom" } }
+        }
+      });
+    }
+
+    function selectAnnex(letter) {
+      ["A", "B", "C", "D"].forEach(l => {
+        document.getElementById(`annpanel-${l}`)?.classList.toggle("hidden", l !== letter);
+        const btn = document.getElementById(`annbtn-${l}`);
+        if (btn) {
+          if (l === letter) {
+            btn.classList.add("bg-indigo-700", "text-white");
+            btn.classList.remove("text-slate-700", "hover:bg-white");
+          } else {
+            btn.classList.remove("bg-indigo-700", "text-white");
+            btn.classList.add("text-slate-700", "hover:bg-white");
+          }
+        }
+      });
+    }
+
+    function copyPythonCode() {
+      const code = document.getElementById("pythonCodeBlock")?.innerText || "";
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Código Python / Google Colab copiado al portapapeles.");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. PESTAÑA 07: LABORATORIO DE AUDIO, VOZ, EMOCIONES Y PLN
+    // -----------------------------------------------------------------------
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecordingMic = false;
+    let audioCtx = null;
+    let analyser = null;
+    let waveAnimId = null;
+    let recognition = null;
+    let isRecognizing = false;
+
+    function resizeWaveformCanvas() {
+      const canvas = document.getElementById("waveformCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.floor(rect.width * (window.devicePixelRatio || 1));
+        canvas.height = Math.floor(rect.height * (window.devicePixelRatio || 1));
+        drawIdleWave();
+      }
+    }
+
+    function drawIdleWave() {
+      const canvas = document.getElementById("waveformCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const y = h / 2 + Math.sin(x * 0.035) * (h * 0.14);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function setupAudioAnalyserFromMediaElement(audioEl) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (!audioEl._sourceNode) {
+          audioEl._sourceNode = audioCtx.createMediaElementSource(audioEl);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          audioEl._sourceNode.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        }
+        startAnalyserLoop();
+      } catch (err) {}
+    }
+
+    function setupAudioAnalyserFromStream(stream) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const src = audioCtx.createMediaStreamSource(stream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        startAnalyserLoop();
+      } catch (err) {}
+    }
+
+    function startAnalyserLoop() {
+      if (waveAnimId) cancelAnimationFrame(waveAnimId);
+      const canvas = document.getElementById("waveformCanvas");
+      const label = document.getElementById("acousticEnergyLabel");
+      if (!canvas || !analyser) return;
+      const ctx = canvas.getContext("2d");
+      const bufLen = analyser.frequencyBinCount;
+      const dataArr = new Uint8Array(bufLen);
+
+      function loop() {
+        waveAnimId = requestAnimationFrame(loop);
+        analyser.getByteFrequencyData(dataArr);
+        let sumSq = 0;
+        let maxVal = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const norm = dataArr[i] / 255;
+          sumSq += norm * norm;
+          if (dataArr[i] > maxVal) maxVal = dataArr[i];
+        }
+        const rms = Math.sqrt(sumSq / bufLen);
+        const peakPct = Math.round((maxVal / 255) * 100);
+        if (label) label.textContent = `RMS: ${rms.toFixed(2)} · Pico: ${peakPct}%`;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const barWidth = (w / bufLen) * 1.8;
+        let x = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const barH = (dataArr[i] / 255) * (h * 0.88);
+          const grad = ctx.createLinearGradient(0, h, 0, h - barH);
+          grad.addColorStop(0, "#4f46e5");
+          grad.addColorStop(1, "#2dd4bf");
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, h - barH, Math.max(2, barWidth - 1), barH);
+          x += barWidth;
+        }
+      }
+      loop();
+    }
+
+    function handleAudioFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      document.getElementById("uploadedFileName").textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      const url = URL.createObjectURL(file);
+      const audioEl = document.getElementById("labAudioPlayer");
+      audioEl.src = url;
+      audioEl.onloadedmetadata = () => {
+        const sec = Math.round(audioEl.duration || 0);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        document.getElementById("audioDurationLabel").textContent = `${mm}:${ss}`;
+      };
+      audioEl.onplay = () => setupAudioAnalyserFromMediaElement(audioEl);
+      showToast(`Audio "${file.name}" cargado. Reprodúcelo o transcribe/escribe su contenido para analizar.`);
+    }
+
+    async function toggleMicRecording() {
+      const btn = document.getElementById("btnRecordMic");
+      if (!isRecordingMic) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("El micrófono no está disponible en este entorno o navegador.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => {
+            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: "audio/webm" });
+            const url = URL.createObjectURL(blob);
+            const audioEl = document.getElementById("labAudioPlayer");
+            audioEl.src = url;
+            audioEl.onplay = () => setupAudioAnalyserFromMediaElement(audioEl);
+            stream.getTracks().forEach(tr => tr.stop());
+            showToast("Grabación finalizada. Puedes escuchar el audio o analizar el texto.");
+          };
+          mediaRecorder.start();
+          setupAudioAnalyserFromStream(stream);
+          isRecordingMic = true;
+          btn.innerHTML = `<i data-lucide="square" class="w-4 h-4"></i><span>Detener Grabación</span>`;
+          btn.classList.remove("bg-rose-600", "hover:bg-rose-700");
+          btn.classList.add("bg-slate-900", "hover:bg-slate-800");
+          lucide.createIcons();
+          showToast("Grabando audio desde el micrófono...");
+        } catch (err) {
+          showToast("Permiso de micrófono denegado o no disponible.");
+        }
+      } else {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+        isRecordingMic = false;
+        btn.innerHTML = `<i data-lucide="mic" class="w-4 h-4"></i><span>Grabar Audio</span>`;
+        btn.classList.remove("bg-slate-900", "hover:bg-slate-800");
+        btn.classList.add("bg-rose-600", "hover:bg-rose-700");
+        lucide.createIcons();
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("liveSttStatus");
+      const btn = document.getElementById("btnSpeechLive");
+
+      if (!SpeechRec) {
+        showToast("Dictado en vivo (Web Speech API) no soportado aquí; puedes escribir o pegar el texto directamente.");
+        return;
+      }
+
+      if (!isRecognizing) {
+        recognition = new SpeechRec();
+        recognition.lang = "es-BO";
+        recognition.interimResults = true;
+        recognition.continuous = true;
+
+        const textarea = document.getElementById("labTextInput");
+        const baseText = textarea.value ? textarea.value.trim() + " " : "";
+
+        recognition.onresult = event => {
+          let transcript = "";
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          textarea.value = baseText + transcript;
+        };
+
+        recognition.onerror = () => {
+          statusEl.textContent = "Error STT";
+          isRecognizing = false;
+        };
+
+        recognition.onend = () => {
+          isRecognizing = false;
+          statusEl.textContent = "Dictado detenido";
+          btn.innerHTML = `<i data-lucide="captions" class="w-4 h-4"></i><span>Dictar Voz (STT)</span>`;
+          lucide.createIcons();
+          runFullLabAnalysis();
+        };
+
+        recognition.start();
+        isRecognizing = true;
+        statusEl.textContent = "Escuchando en español...";
+        btn.innerHTML = `<i data-lucide="mic-off" class="w-4 h-4"></i><span>Detener Dictado</span>`;
+        lucide.createIcons();
+      } else {
+        recognition.stop();
+      }
+    }
+
+    function speakLabText() {
+      const txt = document.getElementById("labTextInput").value.trim();
+      if (!txt) {
+        showToast("Escribe o carga un texto primero para leerlo en voz alta.");
+        return;
+      }
+      speakText(txt);
+    }
+
+    function loadSampleParticipantText(colecta = "t1") {
+      if (colecta === "t2") {
+        document.getElementById("labTextInput").value =
+          "Mmm, ah, en mi pueblo, sí. Yo siempre viajaba. Había así bien conocidos en mi pueblo que nos tomaba atención, con todo respeto nos recibían. Nosotros también igual educadamente hasta ahora los jóvenes, niños siempre nos saludan a lo de antes: tía, tío nos saludan. Tercera edad nos saludamos nosotros hermano o hermana. Eso es. En eso hay respeto. Así es, eso sería.";
+      } else {
+        document.getElementById("labTextInput").value =
+          "Ah, en allá yo hago pues en en mi pueblo así plantando tunas. Eso sería: planto tunas, así hierbas sacamos, todo eso hacemos en el campo. Hm, ahí también ah trabajos comunales que se trabaja en la plaza, eso es para junta vecinal que se trabaja; tercera edad no trabaja porque sí o sí ponemos mink'as. Eso es.";
+      }
+      runFullLabAnalysis();
+    }
+
+    function insertPresetEmotionText(preset) {
+      const presets = {
+        alegria: "¡Qué alegría tan grande ver a toda la familia reunida en cumpleaños y Navidad! Pasábamos bien alegre, celebrando con cariño y entusiasmo.",
+        calma: "Siempre nos respetamos entre vecinos, con todo respeto nos saludamos y estamos bien tranquilos viviendo en casa y en el campo, eso es.",
+        alerta: "En este tiempo hay mucho riesgo y violencias, tantos pobres buscando a sus hijos, los celulares perjudican y destruyen cuando no hay cuidado.",
+        nostalgia: "Antes había tranquilidad, recuerdo aquellos años de antes en mi pueblo y en el mercado Rodríguez, pero ahora ya no es así, ya ha cambiado la vida."
+      };
+      document.getElementById("labTextInput").value = presets[preset] || presets.calma;
+      runFullLabAnalysis();
+    }
+
+    function runFullLabAnalysis() {
+      const raw = (document.getElementById("labTextInput")?.value || "").trim();
+      const cleanedTokens = raw
+        .toLowerCase()
+        .replace(/[^\w\s'áéíóúüñ-]/gu, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const n = cleanedTokens.length;
+      const freqs = {};
+      cleanedTokens.forEach(t => { freqs[t] = (freqs[t] || 0) + 1; });
+      const v = Object.keys(freqs).length;
+      const ttr = n ? (v / n) : 0;
+
+      const fillersSet = new Set(["mm", "mmm", "ah", "eh", "hm", "uff", "mj-m", "mjm", "este", "pues"]);
+      const fillersFound = cleanedTokens.filter(t => fillersSet.has(t));
+
+      const lex = {
+        "Alegría": ["alegría", "alegria", "alegre", "contenta", "contento", "feliz", "lindo", "entusiasmo", "cumpleaños", "navidad", "carnaval", "bien", "disfruto"],
+        "Calma / Respeto": ["tranquila", "tranquilo", "tranquilidad", "respeto", "respetamos", "educadamente", "saludamos", "calma", "paz", "descanso", "así"],
+        "Preocupación / Alerta": ["preocupa", "riesgo", "riesgoso", "violencias", "robando", "perjudican", "destruyen", "distruyen", "enfermaré", "peligro", "sufría"],
+        "Nostalgia / Memoria": ["recuerdo", "antes", "años", "anos", "épocas", "epocas", "pasado", "perdido", "extraño", "extrañaba", "juventud", "cambiado"],
+        "Certeza / Énfasis": ["siempre", "seguro", "claro", "verdad", "sí", "dios", "católica", "fe", "justicia", "constante", "constantemente"],
+        "Duda / Atenuación": ["quizá", "quizás", "tal vez", "a veces", "dijera", "gustaría", "poquito", "parece", "sería", "seria"]
+      };
+
+      const rawScores = {};
+      let totalHits = 0;
+      Object.entries(lex).forEach(([emo, words]) => {
+        let hits = 0;
+        words.forEach(w => {
+          if (w.includes(" ")) {
+            if (raw.toLowerCase().includes(w)) hits += 1.5;
+          } else if (freqs[w]) {
+            hits += freqs[w];
+          }
+        });
+        rawScores[emo] = hits;
+        totalHits += hits;
+      });
+
+      const pcts = {};
+      if (totalHits === 0) {
+        Object.keys(lex).forEach((k, idx) => {
+          pcts[k] = idx === 1 ? 55 : (idx === 4 ? 20 : 6.25);
+        });
+      } else {
+        Object.entries(rawScores).forEach(([k, val]) => {
+          pcts[k] = Number(((val / totalHits) * 100).toFixed(1));
+        });
+      }
+
+      const sortedEmos = Object.entries(pcts).sort((a, b) => b[1] - a[1]);
+      const [topEmo, topPct] = sortedEmos[0];
+
+      const posScore = (pcts["Alegría"] || 0) + (pcts["Calma / Respeto"] || 0) * 0.75 + (pcts["Certeza / Énfasis"] || 0) * 0.4;
+      const negScore = (pcts["Preocupación / Alerta"] || 0) + (pcts["Nostalgia / Memoria"] || 0) * 0.35 + (pcts["Duda / Atenuación"] || 0) * 0.25;
+      const polarity = Number(((posScore - negScore) / 100).toFixed(2));
+      const polarityLabel = polarity > 0.18 ? "Positivo / Cordial" : (polarity < -0.18 ? "Tenso / Cauteloso" : "Equilibrado / Matizado");
+
+      // Afinidad léxica contra el corpus consolidado T1 + T2 (1,104 tokens HAB)
+      const p01Tokens = new Set(CORPUS_TURNS.filter(t => t.speaker === "HAB").flatMap(t => t.norm.split(/\s+/)));
+      const overlap = n ? cleanedTokens.filter(t => p01Tokens.has(t)).length / n : 0;
+
+      document.getElementById("labDominantEmotion").textContent = topEmo;
+      document.getElementById("labDominantScore").textContent = `${topPct}% de intensidad`;
+      document.getElementById("labTokensCount").textContent = String(n);
+      document.getElementById("labTypesTtr").textContent = `${v} · ${ttr.toFixed(4)}`;
+      document.getElementById("labFillersCount").textContent = String(fillersFound.length);
+      document.getElementById("labFillersList").textContent = fillersFound.length ? fillersFound.slice(0, 6).join(", ") : "ninguna";
+      document.getElementById("labPolarityLabel").textContent = polarityLabel;
+      document.getElementById("labPolarityScore").textContent = `Índice: ${polarity >= 0 ? "+" : ""}${polarity.toFixed(2)}`;
+      document.getElementById("labSimilarityP01").textContent = `${(overlap * 100).toFixed(1)}%`;
+
+      const barsBox = document.getElementById("emotionBarsContainer");
+      const palette = ["#0f766e", "#4f46e5", "#f59e0b", "#6366f1", "#e11d48", "#8b5cf6"];
+      barsBox.innerHTML = sortedEmos.map(([emo, val], i) => `
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-800">${emo}</span>
+            <span class="font-mono text-slate-600">${val}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${Math.min(100, val)}%; background:${palette[i % palette.length]}"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("labNarrativeSummary").innerHTML =
+        `<strong>Diagnóstico PLN + Afectivo:</strong> En ${n} tokens (${v} tipos, TTR ${ttr.toFixed(4)}), predomina <strong>${topEmo}</strong> (${topPct}%), con tono <strong>${polarityLabel.toLowerCase()}</strong>, ${fillersFound.length} muletilla(s) detectada(s) y un <strong>${(overlap * 100).toFixed(1)}%</strong> de coincidencia léxica con el corpus consolidado de <strong>P01_F77_LP</strong> (1,104 tokens).`;
+
+      initLabEmotionChart(sortedEmos);
+    }
+
+    function triggerLabAnalysis() {
+      const textarea = document.getElementById("labTextInput");
+      if (!textarea || !textarea.value.trim()) {
+        showToast("Escribe, pega, dicta o carga una muestra de texto para analizar emociones y PLN.");
+        return;
+      }
+      runFullLabAnalysis();
+      const resultsEl = document.getElementById("labResultsSection");
+      if (resultsEl) {
+        resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast("Análisis de emociones y métricas PLN actualizado.");
+    }
+
+    function initLabEmotionChart(sortedEmos) {
+      const labels = sortedEmos ? sortedEmos.map(x => x[0]) : ["Calma / Respeto", "Certeza / Énfasis", "Alegría", "Nostalgia / Memoria", "Duda / Atenuación", "Preocupación / Alerta"];
+      const vals = sortedEmos ? sortedEmos.map(x => x[1]) : [55, 20, 6.25, 6.25, 6.25, 6.25];
+      upsertChart("chartLabEmotions", {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Intensidad (%)",
+            data: vals,
+            backgroundColor: ["#0f766e", "#4f46e5", "#f59e0b", "#6366f1", "#8b5cf6", "#e11d48"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. ASISTENTE FLOTANTE INTERACTIVO (SOBRE CORPUS CONSOLIDADO T1 + T2)
+    // -----------------------------------------------------------------------
+    function toggleAssistant() {
+      document.getElementById("assistantPanel").classList.toggle("hidden");
+    }
+
+    function appendAssistantMsg(html, sender = "bot") {
+      const box = document.getElementById("assistantMessages");
+      const div = document.createElement("div");
+      div.className = sender === "user"
+        ? "p-2.5 rounded-xl bg-indigo-700 text-white ml-6 leading-relaxed"
+        : "p-2.5 rounded-xl bg-indigo-50 text-slate-800 mr-4 leading-relaxed";
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateAssistantReply(q) {
+      const ql = q.toLowerCase();
+      if (ql.includes("lab") || ql.includes("audio") || ql.includes("emoci") || ql.includes("voz") || ql.includes("grabar") || ql.includes("dictar")) {
+        switchTab(7);
+        return "<strong>Pestaña 07 (Lab Audio y Emociones):</strong> Sube <code>.mp3/.wav/.m4a/.ogg</code>, graba con micrófono, dicta en vivo o pega texto y pulsa <strong>Analizar Emociones y PLN</strong>.";
+      }
+      if (ql.includes("portada") || ql.includes("objetivo") || ql.includes("participante") || ql.includes("capítulo 1") || ql.includes("cap 1") || ql.includes("introducci")) {
+        switchTab(1);
+        return "<strong>Cap. I (P01_F77_LP, 77 años, La Paz):</strong> Objetivo general de caracterizar el idiolecto en 6 dimensiones y evaluar estabilidad entre <strong>T1/M0</strong> (696 tok) y <strong>T2/M4</strong> (408 tok).";
+      }
+      if (ql.includes("turno") || ql.includes("corpus") || ql.includes("normaliz") || ql.includes("capítulo 2") || ql.includes("cap 2") || ql.includes("spacy")) {
+        switchTab(2);
+        return "<strong>Cap. II (Corpus):</strong> 37 turnos totales (19 ENT / 18 HAB), <strong>1,104 tokens HAB</strong>, 364 tipos, 292 lemas y 158 unidades oracionales procesadas con <code>es_core_news_md</code>.";
+      }
+      if (ql.includes("dimensi") || ql.includes("léxic") || ql.includes("morfol") || ql.includes("sintáct") || ql.includes("semánt") || ql.includes("pragmát") || ql.includes("estilíst") || ql.includes("capítulo 3") || ql.includes("cap 3")) {
+        switchTab(3);
+        return "<strong>Cap. III (6 Dimensiones):</strong> TTR 0.3297, RTTR 10.9551, CTTR 7.7464; adverbios 20.38%, sustantivos 15.76%, pronombres 15.58%, verbos 13.59% (54.31% presente); oración media 6.36 pal.; muletillas 3.26%.";
+      }
+      if (ql.includes("ngram") || ql.includes("bigrama") || ql.includes("trigrama") || ql.includes("unigrama") || ql.includes("capítulo 4") || ql.includes("cap 4")) {
+        switchTab(4);
+        return "<strong>Cap. IV (N-gramas):</strong> Unigrama líder <code>en</code> (36); bigramas líderes <code>eso sería</code> (7) y <code>eso es</code> (7); trigrama líder <code>en mi pueblo</code> (4).";
+      }
+      if (ql.includes("perfil") || ql.includes("radar") || ql.includes("min-max") || ql.includes("matriz") || ql.includes("capítulo 5") || ql.includes("cap 5")) {
+        switchTab(5);
+        return "<strong>Cap. V (Perfil Idiolectal):</strong> Vector <code>I_p(t) = [L, M, S, Se, P, E]</code> normalizado Min-Max (0–1) en 9 indicadores entre T1/M0 y T2/M4.";
+      }
+      if (ql.includes("anexo") || ql.includes("código") || ql.includes("codigo") || ql.includes("colab") || ql.includes("python") || ql.includes("capítulo 6") || ql.includes("cap 6") || ql.includes("conclus")) {
+        switchTab(6);
+        return "<strong>Cap. VI y Anexos A–D:</strong> Comparativa TF-IDF vs. BETO, auditoría de calidad, descarga del corpus normalizado y script completo de Google Colab.";
+      }
+      if (ql.includes("beto") || ql.includes("tf-idf") || ql.includes("similitud") || ql.includes("coseno")) {
+        return "<strong>TF-IDF vs. BETO:</strong> Similitud coseno T1↔T2 de <strong>0.4917</strong> con TF-IDF L2 y <strong>0.9140</strong> con BETO (768d), mostrando alta estabilidad semántica profunda.";
+      }
+      if (ql.includes("estable") || ql.includes("variable") || ql.includes("cambia") || ql.includes("nos")) {
+        return "<strong>Estable:</strong> ~6.36 pal./oración, adverbios ~20.38%, presente ~54.31% y cierres <code>eso es / eso sería</code>.<br/><strong>Variable:</strong> temas (plaza/TikTok en T1 vs. tunales/chumes/vecinos en T2), pronombre <code>nos</code> (15 en T2) y muletillas (3.74% → 2.45%).";
+      }
+      return "<strong>Resumen P01_F77_LP (T1+T2):</strong> 1,104 tokens HAB (696 T1 / 408 T2), 37 turnos, 364 tipos, 292 lemas, TTR 0.3297, RTTR 10.9551, TF-IDF 0.4917 y BETO 0.9140.";
+    }
+
+    function askAssistant(questionText) {
+      appendAssistantMsg(questionText, "user");
+      const reply = generateAssistantReply(questionText);
+      appendAssistantMsg(reply, "bot");
+    }
+
+    function handleAssistantSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("assistantInput");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+      askAssistant(val);
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. INICIALIZACIÓN
+    // -----------------------------------------------------------------------
+    window.addEventListener("resize", () => {
+      resizeWaveformCanvas();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderTurnsExplorer();
+      renderNgramTable();
+      renderMinMaxTable();
+      renderAnnexFullTurns();
+      loadSampleParticipantText("t1");
+      resizeWaveformCanvas();
+    });
+  </script>
+</body>
+</html>
